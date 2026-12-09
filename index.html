@@ -22,9 +22,9 @@
    COLOUR rice-paper white (night: warm black), sumi ink, saffron leading, deep maroon support
    TYPE Marcellus (engraved temple lettering) + Source Sans 3; Jomolhari for Tibetan
    LAYOUT tabs under the title; practice view keeps wheel left, form right; phone stacks title, wheel, form */
-:root{color-scheme:light;--bg:#fbfaf7;--ink:#1d1a16;--mute:#6d655a;--line:#e4ded3;--card:#fff;--field:#fff;--saf:#d98a0b;--mar:#7d2231;--saf-ink:#fff;--sleepy:#5d6fa8;--agit:#c2452f;--focus:#c98208;--tint:#fdf3e1}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#13110f;--ink:#ece5d8;--mute:#a89e90;--line:#2f2a25;--card:#1b1815;--field:#221e1a;--saf:#e9a23a;--mar:#d97c88;--saf-ink:#13110f;--sleepy:#8fa0d8;--agit:#ec7a62;--focus:#efb04a;--tint:#2a2117}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#13110f;--ink:#ece5d8;--mute:#a89e90;--line:#2f2a25;--card:#1b1815;--field:#221e1a;--saf:#e9a23a;--mar:#d97c88;--saf-ink:#13110f;--sleepy:#8fa0d8;--agit:#ec7a62;--focus:#efb04a;--tint:#2a2117}
+:root{color-scheme:light;--bg:#fbfaf7;--ink:#1d1a16;--mute:#6d655a;--line:#e4ded3;--card:#fff;--field:#fff;--saf:#d98a0b;--mar:#7d2231;--saf-ink:#fff;--sleepy:#5d6fa8;--agit:#c2452f;--focus:#c98208;--neutral:#5f8a6a;--tint:#fdf3e1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#13110f;--ink:#ece5d8;--mute:#a89e90;--line:#2f2a25;--card:#1b1815;--field:#221e1a;--saf:#e9a23a;--mar:#d97c88;--saf-ink:#13110f;--sleepy:#8fa0d8;--agit:#ec7a62;--focus:#efb04a;--neutral:#8fc29c;--tint:#2a2117}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#13110f;--ink:#ece5d8;--mute:#a89e90;--line:#2f2a25;--card:#1b1815;--field:#221e1a;--saf:#e9a23a;--mar:#d97c88;--saf-ink:#13110f;--sleepy:#8fa0d8;--agit:#ec7a62;--focus:#efb04a;--neutral:#8fc29c;--tint:#2a2117}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -75,7 +75,21 @@ textarea{min-height:76px;resize:vertical}
 textarea.tib{font-size:20px;line-height:1.8}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--saf);outline-offset:2px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr);gap:0}.wheel{width:min(100%,290px)}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr);gap:0}.grid2.keep{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wheel{width:min(100%,290px)}.mood{font-size:13px}}
+.editbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--tint);border-left:3px solid var(--mar);border-radius:4px;padding:8px 12px;margin-bottom:12px;font-size:15px}
+.sess .acts{grid-column:1/-1;display:flex;gap:6px}
+.sess.editing{border-left-color:var(--mar);background:var(--tint)}
+.ghead{grid-column:1/-1;font-size:22px;color:var(--mar);border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:10px}
+.ghead:first-child{margin-top:0}
+.mdeity{font-size:14px;color:var(--mute);margin-top:-4px}
+.kmantra .mh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.kcount{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.kcount input{width:7em;flex:0 0 auto}
+.kcount select{width:auto;flex:0 1 auto}
+.kcount button{min-height:42px}
+.kc-msg{font-size:14px;color:var(--mar);width:100%}
+.newm{border:1px dashed var(--line);border-radius:6px;padding:8px 12px;margin-top:8px}
+.newm summary{cursor:pointer;font-size:14px;color:var(--mar)}
 .f{margin-bottom:12px}
 .inline{display:flex;gap:8px;flex-wrap:wrap}
 .inline>*:first-child{flex:1 1 140px}
@@ -94,9 +108,10 @@ button.warn{color:var(--mar)}
 .timer .tb{display:flex;gap:6px;flex-wrap:wrap}
 .timer button{min-height:38px;padding:6px 12px}
 .timer.run .td{color:var(--mar)}
-.moods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .mood{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 6px;min-height:0;font-size:14px;color:var(--mute)}
-.mood svg{width:44px;height:44px}
+.mood svg{width:42px;height:42px}
+.mood[aria-pressed=true].neutral{border-color:var(--neutral)}
 .mood[aria-pressed=true]{border-color:currentColor;background:var(--tint);color:var(--ink);font-weight:600}
 .mood[aria-pressed=true].sleepy{border-color:var(--sleepy)}
 .mood[aria-pressed=true].agitated{border-color:var(--agit)}
@@ -141,7 +156,7 @@ button.warn{color:var(--mar)}
 .sess .what svg{width:22px;height:22px;flex:none}
 .sess .nums{color:var(--mute);font-size:14px;text-align:right}
 .sess .note{grid-column:1/-1;font-style:italic;color:var(--mute);font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
-.sess .del{grid-column:1/-1;justify-self:start;font-size:13px;min-height:32px;padding:4px 10px;color:var(--mute)}
+.sess .del{font-size:13px;min-height:32px;padding:4px 10px;color:var(--mute)}
 .empty{color:var(--mute);font-style:italic;padding:12px 0}
 details.manage{margin-top:22px}
 details.manage summary{cursor:pointer;font-family:"Marcellus",Georgia,serif;font-size:20px;padding:8px 0}
@@ -273,7 +288,7 @@ footer svg{width:40px;height:40px}
 <nav class="tabs" aria-label="Sections"><div class="wrap tabrow" id="tabs">
   <a href="#practice" data-v="practice">Practice</a>
   <a href="#mantras" data-v="mantras">Mantras</a>
-  <a href="#kit" data-v="kit" class="kitlink">First Aid</a>
+  <a href="#kit" data-v="kit" class="kitlink">SOS</a>
   <a href="#images" data-v="images">Images</a>
   <a href="#evolution" data-v="evolution">Evolution</a>
   <a href="#sync" data-v="sync">Sync<span class="wideonly"> &amp; Backup</span></a>
@@ -295,12 +310,13 @@ footer svg{width:40px;height:40px}
   </div>
 
   <form class="panel" id="form" autocomplete="off">
-    <h2>Record a session</h2>
+    <h2 id="formTitle">Record a session</h2>
+    <div class="editbar" id="editBar" hidden><span id="editTxt"></span><button type="button" class="quiet" id="editCancel">Cancel editing</button></div>
     <div class="timer" id="timerBox">
       <span class="td" id="tDisp">0:00</span><span class="ts" id="tState">Timer</span>
-      <span class="tb"><button type="button" id="tMain">Start</button><button type="button" id="tUse" hidden>Stop and use</button><button type="button" class="quiet" id="tReset" hidden>Reset</button></span>
+      <span class="tb"><button type="button" id="tMain">Start</button><button type="button" id="tUse" hidden>Stop and save</button><button type="button" class="quiet" id="tReset" hidden>Reset</button></span>
     </div>
-    <div class="grid2">
+    <div class="grid2 keep">
       <div class="f"><label for="fDate">Date</label><input id="fDate" type="date" required></div>
       <div class="f"><label for="fMin">Time (minutes)</label><input id="fMin" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>
     </div>
@@ -308,7 +324,7 @@ footer svg{width:40px;height:40px}
       <div class="f"><label for="fPrac">Practice</label><select id="fPrac"></select></div>
       <div class="f"><label for="fSub">Part</label><select id="fSub"></select></div>
     </div>
-    <div class="f"><label for="fMantra">Mantra or dharani</label><select id="fMantra"></select></div>
+    <div class="f" id="fMantraF"><label for="fMantra">Mantra or dharani</label><select id="fMantra"></select></div>
     <div class="f"><label for="fCount">Accumulation</label>
       <div class="inline"><input id="fCount" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
       <select id="fUnit" style="width:auto">
@@ -324,7 +340,7 @@ footer svg{width:40px;height:40px}
     <div class="f"><span class="lbl" id="moodLbl">State of mind</span>
       <div class="moods" role="group" aria-labelledby="moodLbl" id="moods"></div></div>
     <div class="f"><label for="fNote">Notes</label><textarea id="fNote" placeholder="How the session went, insights, obstacles…"></textarea></div>
-    <button class="go wide" type="submit">Save session</button>
+    <button class="go wide" type="submit" id="fSave">Save session</button>
     <div class="flash" id="flash" aria-live="polite"></div>
   </form>
 </div></section>
@@ -354,7 +370,7 @@ footer svg{width:40px;height:40px}
 <main id="v-mantras" class="view" hidden>
 <section class="band"><div class="wrap">
   <div class="secthead"><div><h2>Mantras &amp; Dharanis</h2><p class="sub">Your own collection, with the Tibetan and transliteration. Choose one to practise and its accumulations are counted here.</p></div>
-    <div class="inline"><input id="mSearch" type="search" placeholder="Search" aria-label="Search mantras"><button type="button" class="go" id="mAdd">Add a mantra</button></div></div>
+    <div class="inline"><input id="mSearch" type="search" placeholder="Search" aria-label="Search mantras"><select id="mOrder" aria-label="Order" style="width:auto"><option value="deity">By deity</option><option value="name">By name</option><option value="kind">By kind</option><option value="recited">Most recited</option></select><button type="button" class="go" id="mAdd">Add a mantra</button></div></div>
   <div class="mlist" id="mlist"></div>
 </div></section>
 </main>
@@ -362,7 +378,7 @@ footer svg{width:40px;height:40px}
 <!-- ============ FIRST AID ============ -->
 <main id="v-kit" class="view" hidden>
 <section class="band"><div class="wrap">
-  <div class="secthead"><div><h2>First Aid</h2><p class="sub">Mantras and instructions for difficult moments, kept at hand. In a medical emergency, call 112 first.</p></div>
+  <div class="secthead"><div><h2>SOS</h2><p class="sub">Mantras and instructions for difficult moments, kept at hand. Recitations you add here count towards each mantra’s total. In a medical emergency, call 112 first.</p></div>
     <button type="button" class="go" id="kAdd">Add a situation</button></div>
   <div class="kit" id="kit"></div>
 </div></section>
@@ -371,7 +387,7 @@ footer svg{width:40px;height:40px}
 <!-- ============ IMAGES ============ -->
 <main id="v-images" class="view" hidden>
 <section class="band"><div class="wrap">
-  <div class="secthead"><div><h2>Images</h2><p class="sub">Pictures of deities, mandalas, mudras or written instructions. Link each one to practices, mantras or First Aid situations, and it appears there.</p></div>
+  <div class="secthead"><div><h2>Images</h2><p class="sub">Pictures of deities, mandalas, mudras or written instructions. Link each one to practices, mantras or SOS situations, and it appears there.</p></div>
     <label for="iFile" style="margin:0"><span class="fakebtn go">Add images</span></label><input id="iFile" type="file" accept="image/*" multiple hidden></div>
   <div class="flash" id="iMsg" aria-live="polite"></div>
   <div class="ilist" id="ilist"></div>
@@ -12858,11 +12874,12 @@ function wheelSVG(frac,mini){
    ${mini?`<circle r="22" fill="none" stroke="var(--mar)" stroke-width="6"/><circle r="9" fill="var(--mar)"/>`:`<circle r="44" fill="var(--bg)" stroke="var(--mar)" stroke-width="1.6"/><circle r="40" fill="none" stroke="var(--mar)" stroke-width=".5"/>`}`;
 }
 document.querySelector(".wheelMini").innerHTML=wheelSVG(0,true);
-const MOODS=[["focused","Focused"],["sleepy","Sleepy"],["agitated","Agitated"]];
+const MOODS=[["focused","Focused"],["neutral","Neutral"],["sleepy","Sleepy"],["agitated","Agitated"]];
 function moodSVG(k){
-  const col={sleepy:"var(--sleepy)",agitated:"var(--agit)",focused:"var(--focus)"}[k];
+  const col={sleepy:"var(--sleepy)",agitated:"var(--agit)",focused:"var(--focus)",neutral:"var(--neutral)"}[k];
   const face=`<circle cx="24" cy="26" r="17" fill="var(--card)"/><circle cx="24" cy="26" r="17" fill="${col}" fill-opacity=".15" stroke="${col}" stroke-width="2"/><circle cx="14.5" cy="31" r="2.6" fill="#f2a0a0" opacity=".55"/><circle cx="33.5" cy="31" r="2.6" fill="#f2a0a0" opacity=".55"/>`;
   const s=`stroke="${col}" stroke-width="2" fill="none" stroke-linecap="round"`;
+  if(k==="neutral")return `<svg viewBox="0 0 48 48" aria-hidden="true">${face}<circle cx="18" cy="24" r="2.2" fill="${col}"/><circle cx="30" cy="24" r="2.2" fill="${col}"/><path d="M18.5 32.5h11" ${s}/><path d="M22 5q2 -2 4 0q2 2 4 0" ${s} stroke-width="1.5"/></svg>`;
   if(k==="sleepy")return `<svg viewBox="0 0 48 48" aria-hidden="true">${face}<path d="M15 25q3 2.6 6 0M27 25q3 2.6 6 0" ${s}/><ellipse cx="24" cy="33" rx="2.2" ry="2.6" fill="${col}"/><path d="M34 5h6l-6 6h6M41 13h4l-4 4h4" ${s} stroke-width="1.6"/></svg>`;
   if(k==="agitated")return `<svg viewBox="0 0 48 48" aria-hidden="true">${face}<circle cx="18" cy="24" r="2.4" fill="${col}"/><circle cx="30" cy="24" r="2.4" fill="${col}"/><path d="M14 18l6 2M34 18l-6 2M17 33l2.5-2 2.5 2 2.5-2 2.5 2 2.5-2" ${s}/><path d="M3 20q2 3 0 6M45 20q-2 3 0 6M6 14q2 2 1 4M42 14q-2 2-1 4" ${s} stroke-width="1.6"/></svg>`;
   return `<svg viewBox="0 0 48 48" aria-hidden="true">${face}<path d="M15.5 25.5q3-2 6 0M26.5 25.5q3-2 6 0M19 31q5 4 10 0" ${s}/><path d="M24 2.5q4 5 0 8.5q-4-3.5 0-8.5z" fill="${col}"/><circle cx="24" cy="16" r="1.4" fill="${col}"/></svg>`;
@@ -12875,6 +12892,7 @@ const S=(id,name,unit="",target=0)=>({id,name,unit,target,updated:0});
 const SEED_PRACTICES=[
  {id:"ngondro",name:"Ngöndro",updated:0,subs:[S("ngondro-4t","Four thoughts"),S("ngondro-refuge","Refuge","prostrations",100000),S("ngondro-bodhi","Bodhicitta","recitations",100000),S("ngondro-rb","Refuge & Bodhicitta","prostrations",100000),S("ngondro-mandala","Mandala","offerings",100000),S("ngondro-vs","Vajrasattva","mantras",100000),S("ngondro-gy","Guru Yoga","mantras",100000)]},
  {id:"kyerim",name:"Kyerim",updated:0,subs:[S("kyerim-7line","Seven Line Prayer","recitations"),S("kyerim-vgm","Vajra Guru Mantra","mantras")]},
+ {id:"mantra-rec",name:"Mantra Recitations",updated:0,subs:[]},
  {id:"morning",name:"Morning Practice",updated:0,subs:[]},
  {id:"vy-sadhana",name:"Vajrayogini Sadhana",updated:0,subs:[]},
  {id:"vy-yoga",name:"Vajrayogini Yoga",updated:0,subs:[]},
@@ -12901,13 +12919,17 @@ let state=(()=>{
   return blank();
 })();
 function clean(){return {...state,mantras:state.mantras.filter(m=>!m.draft),kit:state.kit.filter(k=>!k.draft)}}
+const MR="mantra-rec";
+SEED_PRACTICES.forEach(sp=>{if(!state.practices.some(p=>p.id===sp.id))state.practices.push(JSON.parse(JSON.stringify(sp)))});
 function persist(){if(!LS.set(KEY,JSON.stringify(clean())))$("where").textContent="Couldn’t save on this device. Save a backup now."}
 persist();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
 function live(a){return a.filter(x=>!x.deleted)}
 const practices=()=>live(state.practices);
-const subsOf=p=>live((p&&p.subs)||[]);
+const subsOf=p=>p&&p.id===MR?sortedMantras().map(m=>({id:"m:"+m.id,name:m.name,unit:"mantras",target:+m.target||0,mantra:m.id})):live((p&&p.subs)||[]);
+const dKey=m=>(m.deity||"").trim().toLowerCase()||"\uffff";
+const sortedMantras=()=>mantras().slice().sort((a,b)=>dKey(a).localeCompare(dKey(b))||a.name.localeCompare(b.name));
 const sessions=()=>state.sessions.filter(s=>!s.deleted&&s.date);
 const mantras=()=>live(state.mantras).filter(m=>!m.draft);
 const pName=id=>(state.practices.find(p=>p.id===id)||{}).name||"Practice";
@@ -12944,7 +12966,7 @@ function normalize(s){
   const rp={},rs={},rm={};
   group(live(s.practices),p=>key(p.name)).forEach(g=>{const k=first(g);g.forEach(p=>{if(p===k)return;rp[p.id]=k.id;k.subs=byId(k.subs||[],p.subs||[]);p.subs=[];p.deleted=true;p.updated=(+p.updated||0)+1})});
   live(s.practices).forEach(p=>group(live(p.subs||[]),x=>key(x.name)).forEach(g=>{const k=first(g);g.forEach(x=>{if(x===k)return;rs[x.id]=k.id;if(!k.target&&x.target){k.target=x.target;k.unit=k.unit||x.unit}x.deleted=true;x.updated=(+x.updated||0)+1})}));
-  group(live(s.mantras),m=>key(m.name)).forEach(g=>{const k=first(g);g.forEach(m=>{if(m===k)return;rm[m.id]=k.id;["tibetan","translit","note"].forEach(f=>{if(!k[f]&&m[f])k[f]=m[f]});m.deleted=true;m.updated=(+m.updated||0)+1})});
+  group(live(s.mantras),m=>key(m.name)).forEach(g=>{const k=first(g);g.forEach(m=>{if(m===k)return;rm[m.id]=k.id;["tibetan","translit","note","deity"].forEach(f=>{if(!k[f]&&m[f])k[f]=m[f]});m.deleted=true;m.updated=(+m.updated||0)+1})});
   group(live(s.kit),k=>key(k.title)).forEach(g=>{const k=g.reduce((a,b)=>(+b.updated||0)>(+a.updated||0)?b:a);g.forEach(x=>{if(x!==k){x.deleted=true;x.updated=(+x.updated||0)+1}})});
   s.sessions.forEach(x=>{let c=0;if(rp[x.practice]){x.practice=rp[x.practice];c=1}if(rs[x.sub]){x.sub=rs[x.sub];c=1}if(rm[x.mantra]){x.mantra=rm[x.mantra];c=1}if(c)x.updated=(+x.updated||0)+1});
   s.kit.forEach(k=>{if(Array.isArray(k.mantras)&&k.mantras.some(id=>rm[id])){k.mantras=[...new Set(k.mantras.map(id=>rm[id]||id))];k.updated=(+k.updated||0)+1}});
@@ -12955,7 +12977,7 @@ function normalize(s){
 function byDay(filter){const m={};sessions().forEach(s=>{if(filter&&filter!=="all"&&s.practice!==filter)return;(m[s.date]||(m[s.date]={min:0,n:0})).min+=+s.minutes||0;m[s.date].n++});return m}
 function streak(days){let d=new Date(),c=0;if(!days[ymd(d)])d.setDate(d.getDate()-1);while(days[ymd(d)]){c++;d.setDate(d.getDate()-1)}return c}
 function longest(days){let best=0,run=0,prev=null;Object.keys(days).sort().forEach(k=>{const d=parse(k);run=prev&&(d-prev)/864e5<1.5?run+1:1;best=Math.max(best,run);prev=d});return best}
-const moodCounts=list=>{const c={focused:0,sleepy:0,agitated:0};list.forEach(s=>{if(c[s.mood]!=null)c[s.mood]++});return c};
+const moodCounts=list=>{const c={focused:0,neutral:0,sleepy:0,agitated:0};list.forEach(s=>{if(c[s.mood]!=null)c[s.mood]++});return c};
 const mindMix=c=>MOODS.filter(([k])=>c[k]).map(([k,n])=>`<span title="${n}">${moodSVG(k)}${c[k]}</span>`).join("");
 
 /* ---------- theme ---------- */
@@ -12996,7 +13018,7 @@ function fillSelects(){
   $("fPrac").innerHTML=opts;if(ps.some(p=>p.id===cur))$("fPrac").value=cur;
   ["hFilter","jFilter","ePrac"].forEach(id=>{const v=$(id).value||"all";$(id).innerHTML=`<option value="all">All practices</option>`+opts;$(id).value=ps.some(p=>p.id===v)?v:"all"});
   const cm=$("fMantra").value;
-  $("fMantra").innerHTML=`<option value="">None</option>`+mantras().map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
+  $("fMantra").innerHTML=`<option value="">None</option>`+sortedMantras().map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
   if(mantras().some(m=>m.id===cm))$("fMantra").value=cm;
   fillSub();
 }
@@ -13004,8 +13026,11 @@ function fillSub(){
   const p=state.practices.find(x=>x.id===$("fPrac").value),cur=$("fSub").value;
   $("fSub").innerHTML=`<option value="">Whole practice</option>`+subsOf(p).map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
   if(subsOf(p).some(s=>s.id===cur))$("fSub").value=cur;
+  $("fMantraF").hidden=$("fPrac").value===MR;
 }
 function onSub(){
+  const v=$("fSub").value;
+  if(v.startsWith("m:")){$("fMantra").value=v.slice(2);if(!MALA[$("fUnit").value])$("fUnit").value="mantras";return hint()}
   const s=subOf($("fPrac").value,$("fSub").value);if(!s)return hint();
   if(s.unit&&[...$("fUnit").options].some(o=>o.value===s.unit))$("fUnit").value=s.unit;
   const n=s.name.trim().toLowerCase(),m=mantras().find(m=>{const x=m.name.trim().toLowerCase();return x===n||x.startsWith(n+" (")});
@@ -13035,19 +13060,43 @@ function timerUI(){
 }
 function runTick(){clearInterval(tick);if(T.run)tick=setInterval(timerUI,1000);timerUI()}
 $("tMain").addEventListener("click",()=>{if(T.run){T.acc+=now()-T.run;T.run=null}else T.run=now();tSave();runTick()});
-$("tUse").addEventListener("click",()=>{$("fMin").value=Math.max(1,Math.round(tTotal()/60000));T={acc:0,run:null};tSave();runTick();$("fMin").focus()});
+$("tUse").addEventListener("click",()=>{$("fMin").value=Math.max(1,Math.round(tTotal()/60000));T={acc:0,run:null};tSave();runTick();
+  const f=$("form");if(f.requestSubmit)f.requestSubmit($("fSave"));else f.dispatchEvent(new Event("submit",{cancelable:true}))});
 $("tReset").addEventListener("click",()=>{T={acc:0,run:null};tSave();runTick()});
 runTick();
 
+let editId=null;
+function resetForm(){
+  editId=null;$("editBar").hidden=true;$("fSave").textContent="Save session";$("formTitle").textContent="Record a session";
+  $("fMin").value="";$("fCount").value="";$("fNote").value="";$("fDate").value=ymd(new Date());$("moods").querySelectorAll("[data-mood]").forEach(x=>x.setAttribute("aria-pressed","false"));hint();
+}
+function startEdit(id){
+  const s=state.sessions.find(x=>x.id===id&&!x.deleted);if(!s)return;
+  editId=id;fillSelects();
+  if([...$("fPrac").options].some(o=>o.value===s.practice))$("fPrac").value=s.practice;
+  fillSub();$("fSub").value=s.practice===MR&&s.mantra?"m:"+s.mantra:(s.sub||"");$("fMantra").value=s.mantra||"";
+  $("fDate").value=s.date;$("fMin").value=s.minutes||"";
+  if(s.malas){$("fCount").value=s.malas;$("fUnit").value="m"+(s.mala||108)}else{$("fCount").value=s.count||"";$("fUnit").value=[...$("fUnit").options].some(o=>o.value===s.unit)?s.unit:"mantras"}
+  $("moods").querySelectorAll("[data-mood]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.mood===s.mood)));
+  $("fNote").value=s.note||"";hint();
+  $("formTitle").textContent="Edit a session";$("editTxt").textContent="Editing "+parse(s.date).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+" · "+pName(s.practice);
+  $("editBar").hidden=false;$("fSave").textContent="Save changes";$("flash").textContent="";
+  render();$("form").scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
+}
+$("editCancel").addEventListener("click",()=>{resetForm();render()});
 $("form").addEventListener("submit",e=>{
   e.preventDefault();
   const min=Math.max(0,+$("fMin").value||0),raw=Math.max(0,+$("fCount").value||0),u=$("fUnit").value,beads=MALA[u];
   if(!min&&!raw){$("flash").textContent="Add the time, an accumulation, or both.";return}
   const today=ymd(new Date()),goal=state.settings.goal||60,before=(byDay("all")[today]||{min:0}).min;
-  const s={id:uid(),date:$("fDate").value||today,practice:$("fPrac").value,sub:$("fSub").value,mantra:$("fMantra").value,minutes:min,
-    count:beads?raw*beads:raw,unit:beads?"mantras":u,malas:beads?raw:0,mala:beads||0,mood:curMood(),note:$("fNote").value.trim().slice(0,4000),at:now(),updated:now()};
+  let sub=$("fSub").value,mantra=$("fMantra").value;
+  if(sub.startsWith("m:")){mantra=sub.slice(2);sub=""}else if($("fPrac").value===MR)mantra="";
+  const f={date:$("fDate").value||today,practice:$("fPrac").value,sub,mantra,minutes:min,
+    count:beads?raw*beads:raw,unit:beads?"mantras":u,malas:beads?raw:0,mala:beads||0,mood:curMood(),note:$("fNote").value.trim().slice(0,4000),updated:now()};
+  if(editId){const old=state.sessions.find(x=>x.id===editId);if(old)Object.assign(old,f);persist();resetForm();$("flash").textContent="Changes saved.";render();return}
+  const s={id:uid(),...f,at:now()};
   state.sessions.push(s);persist();
-  $("fMin").value="";$("fCount").value="";$("fNote").value="";$("moods").querySelectorAll("[data-mood]").forEach(x=>x.setAttribute("aria-pressed","false"));hint();
+  resetForm();
   $("flash").textContent=`Saved: ${pName(s.practice)}${min?", "+hm(min):""}. Rejoice!`;
   render();
   if(s.date===today&&before<goal&&before+min>=goal)celebrate();
@@ -13114,12 +13163,13 @@ function renderPractice(){
 
   $("cards").innerHTML=practices().map(p=>{
     const ss=sessions().filter(s=>s.practice===p.id),dd=byDay(p.id),mins=ss.reduce((a,s)=>a+(+s.minutes||0),0),tdm=(dd[today]||{}).min||0;
-    const subs=subsOf(p).map(sb=>{const mine=ss.filter(s=>s.sub===sb.id),n=mine.reduce((a,s)=>a+(+s.count||0),0),sm=mine.reduce((a,s)=>a+(+s.minutes||0),0);
+    const subs=subsOf(p).map(sb=>{const mine=sb.mantra?ss.filter(s=>s.mantra===sb.mantra):ss.filter(s=>s.sub===sb.id),n=sb.mantra?mTotal(sb.mantra):mine.reduce((a,s)=>a+(+s.count||0),0),sm=mine.reduce((a,s)=>a+(+s.minutes||0),0);
       if(!n&&!sb.target&&!sm)return`<div class="acc"><div class="top"><span>${esc(sb.name)}</span><span>—</span></div></div>`;
       const pct=sb.target?Math.min(100,n/sb.target*100):0;
       return `<div class="acc"><div class="top"><span>${esc(sb.name)}</span><span>${n?fmt(n):(sm?hm(sm):"0")}${sb.target?" / "+fmt(sb.target):""} ${n||sb.target?esc(sb.unit||""):""}</span></div>${sb.target?`<div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div>`:""}</div>`}).join("");
-    const loose=ss.filter(s=>!s.sub).reduce((a,s)=>a+(+s.count||0),0),mix=mindMix(moodCounts(ss));
-    return `<div class="card"><h3>${esc(p.name)}</h3>${thumbs(imgsFor("p:"+p.id))}<div class="meta"><span><b>${hm(tdm)}</b> today</span><span><b>${streak(dd)}</b> day streak</span><span><b>${ss.length}</b> sessions</span><span><b>${hm(mins)}</b> total</span></div>${subs}${loose?`<div class="acc"><div class="top"><span>Accumulated</span><span>${fmt(loose)}</span></div></div>`:""}${mix?`<div class="mindmix">Mind ${mix}</div>`:""}</div>`}).join("");
+    const loose=p.id===MR?0:ss.filter(s=>!s.sub).reduce((a,s)=>a+(+s.count||0),0),mix=mindMix(moodCounts(ss));
+    const mrNote=p.id===MR&&!subsOf(p).length?`<p class="small">Add mantras in the Mantras section and each one appears here with its total.</p>`:"";
+    return `<div class="card"><h3>${esc(p.name)}</h3>${thumbs(imgsFor("p:"+p.id))}${mrNote}<div class="meta"><span><b>${hm(tdm)}</b> today</span><span><b>${streak(dd)}</b> day streak</span><span><b>${ss.length}</b> sessions</span><span><b>${hm(mins)}</b> total</span></div>${subs}${loose?`<div class="acc"><div class="top"><span>Accumulated</span><span>${fmt(loose)}</span></div></div>`:""}${mix?`<div class="mindmix">Mind ${mix}</div>`:""}</div>`}).join("");
 
   const jf=$("jFilter").value,js=sessions().filter(s=>jf==="all"||s.practice===jf).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at),g={};
   js.forEach(s=>(g[s.date]||(g[s.date]=[])).push(s));
@@ -13127,13 +13177,14 @@ function renderPractice(){
   $("journal").innerHTML=keys.length?keys.map(k=>{const list=g[k],tot=list.reduce((a,s)=>a+(+s.minutes||0),0);
     return `<div class="day"><div class="dh"><h3>${parse(k).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</h3><span>${hm(tot)} · ${list.length} session${list.length>1?"s":""}</span></div>${list.map(s=>{const sb=subOf(s.practice,s.sub),mt=mOf(s.mantra);
       const acc=s.count?fmt(s.count)+" "+esc(s.unit)+(s.malas?` (${s.malas} mala${s.malas>1?"s":""} of ${s.mala||108})`:""):"";
-      return `<div class="sess"><span class="what">${s.mood?`<span title="${moodName(s.mood)}">${moodSVG(s.mood)}</span>`:""}${esc(pName(s.practice))}${sb?" · "+esc(sb.name):""}${mt&&!mt.deleted?" · "+esc(mt.name):""}</span><span class="nums">${[s.minutes?hm(s.minutes):"",acc].filter(Boolean).join(" · ")}</span>${s.note?`<span class="note">${esc(s.note)}</span>`:""}<button class="del" data-del="${esc(s.id)}">Delete</button></div>`}).join("")}</div>`}).join("")
+      return `<div class="sess${s.id===editId?" editing":""}"><span class="what">${s.mood?`<span title="${moodName(s.mood)}">${moodSVG(s.mood)}</span>`:""}${esc(pName(s.practice))}${sb?" · "+esc(sb.name):""}${mt&&!mt.deleted?" · "+esc(mt.name):""}</span><span class="nums">${[s.minutes?hm(s.minutes):"",acc].filter(Boolean).join(" · ")}</span>${s.note?`<span class="note">${esc(s.note)}</span>`:""}<span class="acts"><button class="del" data-edit="${esc(s.id)}">Edit</button><button class="del" data-del="${esc(s.id)}">Delete</button></span></div>`}).join("")}</div>`}).join("")
     :`<p class="empty">Your journal is empty. Record your first session above and it will appear here.</p>`;
   if(!$("manage").open)drawMgr();
 }
 function armed(b,label){if(b.dataset.armed)return true;b.dataset.armed=1;const o=b.textContent;b.textContent=label||"Tap again to confirm";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=o}},4000);return false}
-$("journal").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b||!armed(b,"Tap again to delete"))return;
-  const s=state.sessions.find(x=>x.id===b.dataset.del);if(s){Object.keys(s).forEach(k=>{if(!["id","date"].includes(k))delete s[k]});s.deleted=true;s.updated=now();persist();render()}});
+$("journal").addEventListener("click",e=>{const ed=e.target.closest("[data-edit]");if(ed)return startEdit(ed.dataset.edit);
+  const b=e.target.closest("[data-del]");if(!b||!armed(b,"Tap again to delete"))return;
+  const s=state.sessions.find(x=>x.id===b.dataset.del);if(s){if(editId===s.id)resetForm();Object.keys(s).forEach(k=>{if(!["id","date"].includes(k))delete s[k]});s.deleted=true;s.updated=now();persist();render()}});
 ["hFilter","jFilter"].forEach(i=>$(i).addEventListener("change",render));
 let rz;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view==="practice")renderPractice()},200)}).observe($("heat").parentElement);
 
@@ -13142,9 +13193,9 @@ function drawMgr(){
   $("mgr").innerHTML=`<div class="f" style="max-width:240px"><label for="mGoal">Daily goal (minutes)</label><input id="mGoal" type="number" min="1" value="${esc(state.settings.goal)}"></div>`+
   practices().map(p=>`<div class="prac" data-p="${esc(p.id)}">
     <div class="inline"><input aria-label="Practice name" data-f="name" value="${esc(p.name)}"><button type="button" data-a="delp">Remove</button></div>
-    ${subsOf(p).length?`<div class="prow h"><span>Part</span><span>Unit</span><span>Goal</span><span></span></div>`:""}
+    ${p.id===MR?`<p class="small">Its parts are the mantras in your Mantras section, with the same totals and goals.</p>`:`${subsOf(p).length?`<div class="prow h"><span>Part</span><span>Unit</span><span>Goal</span><span></span></div>`:""}
     ${subsOf(p).map(s=>`<div class="prow" data-s="${esc(s.id)}"><input aria-label="Part name" data-f="name" value="${esc(s.name)}"><input aria-label="Unit" data-f="unit" value="${esc(s.unit)}" placeholder="e.g. mantras"><input aria-label="Goal" data-f="target" type="number" min="0" value="${s.target||""}" placeholder="no goal"><button type="button" data-a="dels" aria-label="Remove part">×</button></div>`).join("")}
-    <div class="more"><button type="button" data-a="adds">Add a part</button></div></div>`).join("")+
+    <div class="more"><button type="button" data-a="adds">Add a part</button></div>`}</div>`).join("")+
   `<div class="more" style="margin-top:16px"><button type="button" data-a="addp">Add a main practice</button></div>`;
 }
 let saveT;const later=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{persist();fillSelects()},500)};
@@ -13169,10 +13220,14 @@ $("mgr").addEventListener("click",e=>{
 let mEdit=null;
 const mTotal=id=>sessions().filter(s=>s.mantra===id).reduce((a,s)=>a+(+s.count||0),0);
 function renderMantras(){
-  const q=$("mSearch").value.trim().toLowerCase(),list=live(state.mantras).filter(m=>!m.draft||m.id===mEdit).filter(m=>m.id===mEdit||!q||[m.name,m.translit,m.note,m.tibetan].join(" ").toLowerCase().includes(q));
+  const q=$("mSearch").value.trim().toLowerCase(),ord=$("mOrder").value,list=live(state.mantras).filter(m=>!m.draft||m.id===mEdit).filter(m=>m.id===mEdit||!q||[m.name,m.deity,m.translit,m.note,m.tibetan].join(" ").toLowerCase().includes(q));
+  const byName=(a,b)=>a.name.localeCompare(b.name);
+  list.sort(ord==="name"?byName:ord==="kind"?(a,b)=>(a.kind||"Mantra").localeCompare(b.kind||"Mantra")||byName(a,b):ord==="recited"?(a,b)=>mTotal(b.id)-mTotal(a.id)||byName(a,b):(a,b)=>dKey(a).localeCompare(dKey(b))||byName(a,b));
+  const deities=[...new Set(mantras().map(m=>(m.deity||"").trim()).filter(Boolean))].sort();
   const card=m=>{
     if(mEdit===m.id)return `<form class="mcard" data-m="${esc(m.id)}">
       <div class="f"><label for="me-n">Name</label><input id="me-n" data-f="name" value="${esc(m.name)}" placeholder="e.g. Vajra Guru Mantra" required></div>
+      <div class="f"><label for="me-d">Deity</label><input id="me-d" data-f="deity" list="deityList" value="${esc(m.deity)}" placeholder="e.g. Guru Rinpoche, Tara, Chenrezig"><datalist id="deityList">${deities.map(d=>`<option value="${esc(d)}">`).join("")}</datalist></div>
       <div class="f"><label for="me-k">Kind</label><select id="me-k" data-f="kind">${["Mantra","Dharani","Prayer"].map(k=>`<option${m.kind===k?" selected":""}>${k}</option>`).join("")}</select></div>
       <div class="f"><label for="me-t">Tibetan</label><textarea id="me-t" class="tib" lang="bo" data-f="tibetan" placeholder="Type or paste the Tibetan">${esc(m.tibetan)}</textarea></div>
       <div class="f"><label for="me-r">Transliteration</label><textarea id="me-r" data-f="translit" placeholder="Phonetics or Wylie">${esc(m.translit)}</textarea></div>
@@ -13181,23 +13236,27 @@ function renderMantras(){
       <div class="f"><label for="me-g">Accumulation goal (optional)</label><input id="me-g" data-f="target" type="number" min="0" value="${m.target||""}" placeholder="e.g. 100000"></div>
       <div class="more"><button class="go" type="submit">Save</button><button type="button" data-a="cancel">Cancel</button><button type="button" class="quiet warn" data-a="mdel">Delete</button></div></form>`;
     const n=mTotal(m.id),pct=m.target?Math.min(100,n/m.target*100):0;
-    return `<article class="mcard"><div class="mh"><h3>${esc(m.name)}</h3><span class="tag">${esc(m.kind||"Mantra")}</span></div>${thumbs(imgsFor("m:"+m.id))}
+    return `<article class="mcard"><div class="mh"><h3>${esc(m.name)}</h3><span class="tag">${esc(m.kind||"Mantra")}</span></div>${ord!=="deity"&&m.deity?`<div class="mdeity">${esc(m.deity)}</div>`:""}${thumbs(imgsFor("m:"+m.id))}
       ${m.tibetan?`<div class="mtib tib" lang="bo">${esc(m.tibetan)}</div>`:""}${m.translit?`<div class="mtr">${esc(m.translit)}</div>`:""}${m.note?`<div class="mnote">${esc(m.note)}</div>`:""}
       ${m.target?`<div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div>`:""}
       <div class="mfoot"><span><b>${fmt(n)}</b>${m.target?" of "+fmt(m.target):""} accumulated</span><span class="btns"><button type="button" class="quiet" data-a="medit" data-id="${esc(m.id)}">Edit</button><button type="button" class="go" data-a="mprac" data-id="${esc(m.id)}">Practise</button></span></div></article>`;
   };
-  $("mlist").innerHTML=list.length?list.map(card).join(""):
+  let html="",last=null;
+  const draft=list.find(m=>m.draft);if(draft)html+=card(draft);
+  list.filter(m=>!m.draft).forEach(m=>{if(ord==="deity"){const d=(m.deity||"").trim()||"Other";if(d!==last){html+=`<h3 class="ghead">${esc(d)}</h3>`;last=d}}html+=card(m)});
+  $("mlist").innerHTML=list.length?html:
     `<div class="blank" style="grid-column:1/-1"><svg viewBox="-12 -12 24 24">${knot()}</svg>${q?"Nothing matches that search.":"Your collection is empty. Add a mantra or dharani with its name, the Tibetan and the transliteration."}</div>`;
   const f=$("mlist").querySelector("form [data-f=name]");if(f&&!f.value)f.focus();
 }
-$("mAdd").addEventListener("click",()=>{const m={id:uid(),name:"",kind:"Mantra",tibetan:"",translit:"",note:"",target:0,updated:now(),draft:true};state.mantras.unshift(m);mEdit=m.id;$("mSearch").value="";renderMantras()});
+$("mAdd").addEventListener("click",()=>{const m={id:uid(),name:"",deity:"",kind:"Mantra",tibetan:"",translit:"",note:"",target:0,updated:now(),draft:true};state.mantras.unshift(m);mEdit=m.id;$("mSearch").value="";renderMantras()});
 $("mSearch").addEventListener("input",renderMantras);
+$("mOrder").value=LS.get("dharma-journal-morder")||"deity";$("mOrder").addEventListener("change",()=>{LS.set("dharma-journal-morder",$("mOrder").value);renderMantras()});
 $("mlist").addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
   if(a==="medit"){mEdit=b.dataset.id;renderMantras()}
   else if(a==="cancel"){const m=mOf(mEdit);if(m&&m.draft)state.mantras=state.mantras.filter(x=>x!==m);mEdit=null;renderMantras()}
   else if(a==="mdel"){if(!armed(b,"Tap again to delete"))return;const m=mOf(mEdit);if(m.draft)state.mantras=state.mantras.filter(x=>x!==m);else{m.deleted=true;m.updated=now()}mEdit=null;persist();render()}
-  else if(a==="mprac"){location.hash="practice";setTimeout(()=>{fillSelects();$("fMantra").value=b.dataset.id;if(!MALA[$("fUnit").value])$("fUnit").value="mantras";hint();$("form").scrollIntoView({behavior:reduced()?"auto":"smooth"});$("fCount").focus({preventScroll:true})},120)}
+  else if(a==="mprac"){location.hash="practice";setTimeout(()=>{fillSelects();if(practices().some(p=>p.id===MR)){$("fPrac").value=MR;fillSub();$("fSub").value="m:"+b.dataset.id;onSub()}else{$("fMantra").value=b.dataset.id;if(!MALA[$("fUnit").value])$("fUnit").value="mantras";hint()}$("form").scrollIntoView({behavior:reduced()?"auto":"smooth"});$("fCount").focus({preventScroll:true})},120)}
 });
 $("mlist").addEventListener("submit",e=>{
   e.preventDefault();const m=mOf(mEdit);if(!m)return;
@@ -13212,28 +13271,47 @@ function renderKit(){
   $("kit").innerHTML=items.length?items.map(k=>{
     if(kEdit===k.id)return `<form class="kitem panel" data-k="${esc(k.id)}" style="display:grid;gap:4px">
       <div class="f"><label for="ke-t">Situation</label><input id="ke-t" data-f="title" value="${esc(k.title)}" placeholder="e.g. When someone is dying" required></div>
-      <div class="f"><span class="lbl">Mantras to recite</span>${mantras().length?`<div class="checks">${mantras().map(m=>`<label><input type="checkbox" value="${esc(m.id)}"${(k.mantras||[]).includes(m.id)?" checked":""}> ${esc(m.name)}</label>`).join("")}</div>`:`<p class="small">Add mantras in the Mantras section first, then link them here.</p>`}</div>
+      <div class="f"><span class="lbl">Mantras to recite (from your Mantras collection)</span><div class="checks" id="kChecks"${mantras().length?"":" hidden"}>${sortedMantras().map(m=>`<label><input type="checkbox" value="${esc(m.id)}"${(k.mantras||[]).includes(m.id)?" checked":""}> ${esc(m.name)}${m.deity?` <span class="small">· ${esc(m.deity)}</span>`:""}</label>`).join("")}</div>
+        <details class="newm"${mantras().length?"":" open"}><summary>Add a new mantra to the collection</summary>
+          <div class="grid2" style="margin-top:8px"><div class="f"><label for="kn-n">Name</label><input id="kn-n" placeholder="e.g. Green Tara mantra"></div><div class="f"><label for="kn-d">Deity</label><input id="kn-d" placeholder="e.g. Tara"></div></div>
+          <div class="f"><label for="kn-t">Tibetan</label><textarea id="kn-t" class="tib" lang="bo" style="min-height:60px"></textarea></div>
+          <div class="f"><label for="kn-r">Transliteration</label><input id="kn-r"></div>
+          <button type="button" data-a="knewm">Add and link</button> <span class="small" id="kn-msg"></span></details></div>
       <div class="f"><span class="lbl">Images</span>${picker("k:"+k.id)}</div>
       <div class="f"><label for="ke-x">Instructions</label><textarea id="ke-x" data-f="text" style="min-height:160px" placeholder="What to do, step by step, as your teachers advise">${esc(k.text)}</textarea></div>
       <div class="more"><button class="go" type="submit">Save</button><button type="button" data-a="kcancel">Cancel</button><button type="button" class="quiet warn" data-a="kdel">Delete</button></div></form>`;
     const ms=(k.mantras||[]).map(mOf).filter(m=>m&&!m.deleted);
     return `<details class="kitem" data-id="${esc(k.id)}"${kOpen===k.id?" open":""}><summary><h3>${esc(k.title)}</h3></summary><div class="kbody">
-      ${ms.map(m=>`<div class="kmantra"><b>${esc(m.name)}</b>${m.tibetan?`<div class="mtib tib" lang="bo">${esc(m.tibetan)}</div>`:""}${m.translit?`<div class="mtr">${esc(m.translit)}</div>`:""}</div>`).join("")}
+      ${ms.map(m=>`<div class="kmantra"><div class="mh"><b>${esc(m.name)}</b><span class="small"><b>${fmt(mTotal(m.id))}</b>${m.target?" of "+fmt(m.target):""} recited</span></div>${m.tibetan?`<div class="mtib tib" lang="bo">${esc(m.tibetan)}</div>`:""}${m.translit?`<div class="mtr">${esc(m.translit)}</div>`:""}
+        <form class="kcount" data-m="${esc(m.id)}" data-k="${esc(k.id)}"><input type="number" min="1" step="1" inputmode="numeric" placeholder="0" aria-label="How many recited of ${esc(m.name)}" required><select aria-label="Unit"><option value="mantras">mantras</option><option value="m108">malas of 108</option><option value="m27">malas of 27</option><option value="m21">malas of 21</option></select><button class="go" type="submit">Add to count</button><span class="kc-msg" aria-live="polite"></span></form></div>`).join("")}
       ${thumbs(imgsFor("k:"+k.id))}${k.text?`<div class="ktext">${esc(k.text)}</div>`:""}
       <div><button type="button" class="quiet" data-a="kedit" data-id="${esc(k.id)}">Edit</button></div></div></details>`;
-  }).join(""):`<div class="blank"><svg viewBox="-12 -12 24 24">${knot()}</svg>Your kit is empty. Add the situations you want to be ready for, with the mantras and instructions for each.</div>`;
+  }).join(""):`<div class="blank"><svg viewBox="-12 -12 24 24">${knot()}</svg>Your SOS list is empty. Add the situations you want to be ready for, with the mantras and instructions for each.</div>`;
   const f=$("kit").querySelector("form [data-f=title]");if(f&&!f.value)f.focus();
 }
 $("kAdd").addEventListener("click",()=>{const k={id:uid(),title:"",text:"",mantras:[],updated:now(),draft:true};state.kit.unshift(k);kEdit=k.id;renderKit()});
 $("kit").addEventListener("toggle",e=>{if(e.target.matches("details"))kOpen=e.target.open?e.target.dataset.id:(kOpen===e.target.dataset.id?null:kOpen)},true);
 $("kit").addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,k=state.kit.find(x=>x.id===(b.dataset.id||kEdit));
+  if(a==="knewm"){const n=$("kn-n").value.trim();if(!n){$("kn-msg").textContent="Give it a name first.";$("kn-n").focus();return}
+    const m={id:uid(),name:n.slice(0,120),deity:$("kn-d").value.trim().slice(0,120),kind:"Mantra",tibetan:$("kn-t").value.trim().slice(0,4000),translit:$("kn-r").value.trim().slice(0,4000),note:"",target:0,updated:now()};
+    state.mantras.push(m);persist();const box=$("kChecks");box.hidden=false;box.insertAdjacentHTML("beforeend",`<label><input type="checkbox" value="${esc(m.id)}" checked> ${esc(m.name)}</label>`);
+    ["kn-n","kn-d","kn-t","kn-r"].forEach(i=>$(i).value="");$("kn-msg").textContent=`${m.name} added to your Mantras and linked here.`;return}
   if(a==="kedit"){kEdit=k.id;renderKit()}
   else if(a==="kcancel"){if(k&&k.draft)state.kit=state.kit.filter(x=>x!==k);kEdit=null;renderKit()}
   else if(a==="kdel"){if(!armed(b,"Tap again to delete"))return;if(k.draft)state.kit=state.kit.filter(x=>x!==k);else{k.deleted=true;k.updated=now()}kEdit=null;persist();renderKit()}
 });
 $("kit").addEventListener("submit",e=>{
-  e.preventDefault();const k=state.kit.find(x=>x.id===kEdit);if(!k)return;
+  e.preventDefault();
+  if(e.target.classList.contains("kcount")){
+    const f=e.target,raw=Math.max(0,Math.floor(+f.querySelector("input").value||0)),u=f.querySelector("select").value,beads=MALA[u],m=mOf(f.dataset.m),k=state.kit.find(x=>x.id===f.dataset.k);
+    if(!raw||!m)return;
+    state.sessions.push({id:uid(),date:ymd(new Date()),practice:MR,sub:"",mantra:m.id,minutes:0,count:beads?raw*beads:raw,unit:"mantras",malas:beads?raw:0,mala:beads||0,mood:"",note:k?"SOS: "+k.title:"SOS",at:now(),updated:now()});
+    persist();kOpen=f.dataset.k;renderKit();
+    const nf=$("kit").querySelector(`.kcount[data-m="${CSS.escape(m.id)}"]`);if(nf)nf.querySelector(".kc-msg").textContent=`Added ${fmt(beads?raw*beads:raw)}. ${m.name} now has ${fmt(mTotal(m.id))}.`;
+    return;
+  }
+  const k=state.kit.find(x=>x.id===kEdit);if(!k)return;
   k.title=(e.target.querySelector("[data-f=title]").value.trim()||"Untitled").slice(0,120);k.text=e.target.querySelector("[data-f=text]").value.trim().slice(0,8000);
   k.mantras=[...e.target.querySelectorAll(".checks input:checked")].map(i=>i.value);applyPicker(e.target,"k:"+k.id);delete k.draft;k.updated=now();kOpen=k.id;kEdit=null;persist();renderKit();
 });
@@ -13243,7 +13321,7 @@ let iEdit=null;
 function linkName(key){const[t,id]=[key[0],key.slice(2)];
   if(t==="p"){const p=state.practices.find(x=>x.id===id);return p&&!p.deleted?p.name:""}
   if(t==="m"){const m=mOf(id);return m&&!m.deleted&&!m.draft?m.name:""}
-  const k=state.kit.find(x=>x.id===id);return k&&!k.deleted&&!k.draft?"First Aid: "+k.title:""}
+  const k=state.kit.find(x=>x.id===id);return k&&!k.deleted&&!k.draft?"SOS: "+k.title:""}
 function renderImages(){
   const ims=live(state.images||[]);
   $("ilist").innerHTML=ims.length?ims.map(im=>{
@@ -13252,7 +13330,7 @@ function renderImages(){
       const grp=(title,items,pre)=>items.length?`<div class="lgroup"><span class="lbl">${title}</span><div class="checks">${items.map(([id,n])=>`<label><input type="checkbox" value="${pre}:${esc(id)}"${(im.links||[]).includes(pre+":"+id)?" checked":""}> ${esc(n)}</label>`).join("")}</div></div>`:"";
       return `<form class="icard" data-i="${esc(im.id)}"><div class="ipic">${src?`<img src="${esc(src)}" alt="">`:""}</div><div class="ib">
         <div><label for="ie-c">Caption</label><input id="ie-c" data-f="caption" value="${esc(im.caption)}" placeholder="e.g. Guru Rinpoche"></div>
-        ${grp("Practices",practices().map(p=>[p.id,p.name]),"p")}${grp("Mantras",mantras().map(m=>[m.id,m.name]),"m")}${grp("First Aid",live(state.kit).filter(k=>!k.draft).map(k=>[k.id,k.title]),"k")}
+        ${grp("Practices",practices().map(p=>[p.id,p.name]),"p")}${grp("Mantras",mantras().map(m=>[m.id,m.name]),"m")}${grp("SOS",live(state.kit).filter(k=>!k.draft).map(k=>[k.id,k.title]),"k")}
         <div class="more"><button class="go" type="submit">Save</button><button type="button" data-a="icancel">Cancel</button><button type="button" class="quiet warn" data-a="idel">Delete</button></div></div></form>`}
     return `<article class="icard"><button type="button" class="ipic" data-img="${esc(im.id)}" aria-label="View ${esc(im.caption||im.name||"image")}">${src?`<img src="${esc(src)}" alt="">`:""}</button><div class="ib">
       <b>${esc(im.caption||im.name||"Untitled")}</b>${src?"":`<span class="small">This picture hasn’t arrived on this device yet. Sync again with the device that has it.</span>`}
@@ -13304,11 +13382,11 @@ function periods(per,n){
 }
 function accOptions(){
   const o=[];mantras().forEach(m=>o.push([`m:${m.id}`,m.name]));
-  practices().forEach(p=>subsOf(p).forEach(s=>{if(sessions().some(x=>x.sub===s.id&&x.count))o.push([`s:${s.id}`,`${p.name} · ${s.name}`])}));
+  practices().filter(p=>p.id!==MR).forEach(p=>subsOf(p).forEach(s=>{if(sessions().some(x=>x.sub===s.id&&x.count))o.push([`s:${s.id}`,`${p.name} · ${s.name}`])}));
   return o;
 }
 function summarize(per,list,prac,acc){
-  const ps=periods(per,per==="year"?0:12),m={};ps.forEach(p=>m[p.k]={...p,min:0,n:0,days:new Set(),acc:0,mood:{focused:0,sleepy:0,agitated:0}});
+  const ps=periods(per,per==="year"?0:12),m={};ps.forEach(p=>m[p.k]={...p,min:0,n:0,days:new Set(),acc:0,mood:{focused:0,neutral:0,sleepy:0,agitated:0}});
   list.forEach(s=>{if(prac&&prac!=="all"&&s.practice!==prac)return;const r=m[perKey(per,s.date)];if(!r)return;r.min+=+s.minutes||0;r.n++;r.days.add(s.date);if(r.mood[s.mood]!=null)r.mood[s.mood]++;
     if(acc&&((acc.startsWith("m:")&&s.mantra===acc.slice(2))||(acc.startsWith("s:")&&s.sub===acc.slice(2))))r.acc+=+s.count||0});
   return ps.map(p=>({...m[p.k],days:m[p.k].days.size}));
@@ -13386,7 +13464,7 @@ $("xlsxBtn").addEventListener("click",()=>{
   const list=[["Date","Practice","Part","Mantra","Minutes","Count","Unit","Malas","Beads per mala","State of mind","Notes"]].concat(ss.map(s=>[s.date,pName(s.practice),(subOf(s.practice,s.sub)||{}).name||"",(mOf(s.mantra)||{}).name||"",+s.minutes||0,+s.count||0,s.unit||"",s.malas||"",s.malas?(s.mala||108):"",moodName(s.mood),s.note||""]));
   const sum=(per,name)=>{const rows=summarize(per,sessions(),"all","");const prs=practices();
     return {name,widths:[22,10,10,10,10,10,9,10,...prs.map(()=>14)],chart:{col:4,title:`Hours of practice by ${per}`},
-      rows:[[name==="Weekly"?"Week of":name==="Monthly"?"Month":"Year","Days practised","Sessions","Minutes","Hours","Focused","Sleepy","Agitated",...prs.map(p=>p.name+" (min)")]].concat(rows.map(r=>[r.long.replace("Week of ",""),r.days,r.n,Math.round(r.min),Math.round(r.min/6)/10,r.mood.focused,r.mood.sleepy,r.mood.agitated,
+      rows:[[name==="Weekly"?"Week of":name==="Monthly"?"Month":"Year","Days practised","Sessions","Minutes","Hours","Focused","Neutral","Sleepy","Agitated",...prs.map(p=>p.name+" (min)")]].concat(rows.map(r=>[r.long.replace("Week of ",""),r.days,r.n,Math.round(r.min),Math.round(r.min/6)/10,r.mood.focused,r.mood.neutral,r.mood.sleepy,r.mood.agitated,
         ...prs.map(p=>Math.round(sessions().filter(s=>s.practice===p.id&&perKey(per,s.date)===r.k).reduce((a,s)=>a+(+s.minutes||0),0)))]))}};
   dl(`Dharma-practice-${ymd(new Date())}.xlsx`,xlsx([{name:"Sessions",rows:list,widths:[11,24,22,24,9,9,13,8,13,13,50]},sum("week","Weekly"),sum("month","Monthly"),sum("year","Yearly")]));
 });
