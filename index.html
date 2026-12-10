@@ -13650,5 +13650,27 @@ const go=()=>IDB.all().then(all=>{Object.entries(all).forEach(([k,v])=>{if(safeI
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go,go);else go();
 }
 </script>
+<script>
+/* In the phone app (Android): files that the page "downloads" (copies, exports) are offered through the phone's share/save menu. */
+(function(){
+  if(!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform())) return;
+  var P = function(n){ return Capacitor.registerPlugin ? Capacitor.registerPlugin(n) : Capacitor.Plugins[n]; };
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest("a[download]");
+    if(!a || !/^(blob|data):/.test(a.href)) return;
+    e.preventDefault(); e.stopPropagation();
+    var name = (a.getAttribute("download") || "file").replace(/[^\w.\- ]+/g,"_");
+    fetch(a.href).then(function(r){ return r.blob(); }).then(function(b){
+      return new Promise(function(res, rej){ var r = new FileReader(); r.onload = function(){ res(String(r.result).split(",")[1]); }; r.onerror = rej; r.readAsDataURL(b); });
+    }).then(function(data){
+      return P("Filesystem").writeFile({path:name, data:data, directory:"CACHE"});
+    }).then(function(){
+      return P("Filesystem").getUri({path:name, directory:"CACHE"});
+    }).then(function(u){
+      return P("Share").share({title:name, files:[u.uri], dialogTitle:name});
+    }).catch(function(err){ console.warn("save", err); });
+  }, true);
+})();
+</script>
 </body>
 </html>
