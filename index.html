@@ -273,6 +273,55 @@ label:focus-within .fakebtn{outline:2px solid var(--saf)}
 footer{text-align:center;color:var(--mute);font-size:14px}
 footer svg{width:40px;height:40px}
 #fishLayer{position:fixed;inset:0;pointer-events:none;z-index:50}
+/* presets, malas */
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.presets .lbl{margin:0 4px 0 0}
+.presets button{min-height:36px;padding:5px 12px;font-size:14px;border-color:color-mix(in srgb,var(--saf) 45%,var(--line));background:var(--tint)}
+.presets button.unset{background:none;color:var(--mute);border-style:dashed}
+.malas{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.malas button{min-height:36px;padding:5px 12px;font-size:14px}
+.unitlbl{align-self:center;color:var(--mute);font-size:15px;flex:0 0 auto}
+/* habit grid labels */
+.heatwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 6px;align-items:start}
+.hweeks{display:grid;grid-auto-flow:column;grid-auto-columns:var(--cs,18px);gap:5px;padding:0 3px;font-size:9.5px;color:var(--mute);opacity:.8;text-align:center;line-height:1.3;overflow:hidden;white-space:nowrap}
+.hdays{display:grid;grid-template-rows:repeat(7,var(--cs,18px));gap:5px;padding:3px 0;font-size:10px;color:var(--mute);opacity:.8;align-items:center;line-height:1}
+/* collapsible practices */
+details.psect>summary,details.pcard>summary{list-style:none;cursor:pointer}
+details.psect>summary::-webkit-details-marker,details.pcard>summary::-webkit-details-marker{display:none}
+details.psect>summary{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+details.psect>summary::after,details.pcard>summary::after{content:"+";font-size:24px;color:var(--saf);line-height:1;margin-left:auto}
+details.psect[open]>summary::after,details.pcard[open]>summary::after{content:"–"}
+details.pcard>summary{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+details.pcard>summary h3{flex:0 1 auto}
+details.pcard>summary .small{margin:0}
+details.pcard[open]>summary{margin-bottom:6px}
+/* intention and dedication */
+#ritual{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 20px) 18px calc(env(safe-area-inset-bottom,0px) + 20px);background:color-mix(in srgb,var(--bg) 70%,rgba(20,12,6,.55));backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.rcard{width:min(560px,100%);max-height:100%;overflow:auto;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--saf);border-radius:8px;padding:clamp(20px,4vw,34px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.rcard svg{width:44px;height:44px}
+.rk{font-family:"Marcellus",Georgia,serif;font-size:26px;color:var(--mar);margin:6px 0 12px}
+.rtext{font-size:19px;line-height:1.7;white-space:pre-wrap;margin:0 0 14px}
+.rtimer{font:400 22px/1 "Marcellus",Georgia,serif;color:var(--mute);font-variant-numeric:tabular-nums;min-height:22px}
+.rcard .more{justify-content:center}
+/* settings */
+.setgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:20px;align-items:start}
+.slot{display:flex;gap:8px;align-items:center;margin-top:6px}
+.slot span{font-size:14px;color:var(--mute);min-width:5.5em}
+.prerow{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.ritlist textarea{min-height:96px;margin-top:6px}
+.ritlist .rrow{display:flex;gap:6px;align-items:flex-start}
+.ritlist .rrow textarea{flex:1}
+/* jewels */
+.jsum{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.jsum button{min-height:34px;padding:4px 12px;font-size:14px;border-radius:20px}
+.jsum button[aria-pressed=true]{background:var(--saf);border-color:var(--saf);color:var(--saf-ink);font-weight:600}
+.jlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22em),1fr));gap:14px}
+.jcard{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--saf);border-radius:6px;padding:14px 16px;display:grid;gap:6px}
+.jcard .jd{font-size:14px;color:var(--mute)}
+.jcard h3{font-size:20px}
+.jcard .jt{font-size:15px}
+.jcard .jn{font-size:15px;color:var(--mute);white-space:pre-wrap;font-style:italic}
+.jcard.t-emp{border-left-color:var(--mar)}
 #fishLayer svg{width:100%;height:100%}
 @media(prefers-reduced-motion:no-preference){#arc{transition:stroke-dasharray .8s ease}}
 </style>
@@ -290,7 +339,9 @@ footer svg{width:40px;height:40px}
   <a href="#mantras" data-v="mantras">Mantras</a>
   <a href="#kit" data-v="kit" class="kitlink">SOS</a>
   <a href="#images" data-v="images">Images</a>
+  <a href="#jewels" data-v="jewels">Jewels</a>
   <a href="#evolution" data-v="evolution">Evolution</a>
+  <a href="#settings" data-v="settings">Settings</a>
   <a href="#sync" data-v="sync">Sync<span class="wideonly"> &amp; Backup</span></a>
 </div></nav>
 
@@ -299,12 +350,12 @@ footer svg{width:40px;height:40px}
 <section class="band"><div class="wrap first">
   <div class="today">
     <button type="button" class="wheel" id="wheelBox" aria-label="Today's practice"><svg id="wheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
-      <span class="c"><b id="todayMin">0</b><span>min today</span></span></button>
+      <span class="c"><b id="todayMin">0</b><span id="todayL">min today</span></span></button>
     <div class="goalmsg" id="goalMsg" aria-live="polite"></div>
     <div class="trio">
       <div><b id="tSess">0</b><span>sessions today</span></div>
       <div><b id="tStreak">0</b><span>day streak</span></div>
-      <div><b id="tGoal">60</b><span>min daily goal</span></div>
+      <div><b id="tGoal">60</b><span id="tGoalL">min daily goal</span></div>
     </div>
     <div class="daylist" id="todayList"></div>
   </div>
@@ -320,22 +371,15 @@ footer svg{width:40px;height:40px}
       <div class="f"><label for="fDate">Date</label><input id="fDate" type="date" required></div>
       <div class="f"><label for="fMin">Time (minutes)</label><input id="fMin" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>
     </div>
+    <div class="presets" id="presets"></div>
     <div class="grid2">
       <div class="f"><label for="fPrac">Practice</label><select id="fPrac"></select></div>
       <div class="f"><label for="fSub">Part</label><select id="fSub"></select></div>
     </div>
     <div class="f" id="fMantraF"><label for="fMantra">Mantra or dharani</label><select id="fMantra"></select></div>
     <div class="f"><label for="fCount">Accumulation</label>
-      <div class="inline"><input id="fCount" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
-      <select id="fUnit" style="width:auto">
-        <option value="mantras">mantras</option>
-        <option value="m108">malas of 108</option>
-        <option value="m27">malas of 27</option>
-        <option value="m21">malas of 21</option>
-        <option value="prostrations">prostrations</option>
-        <option value="recitations">recitations</option>
-        <option value="offerings">mandala offerings</option>
-      </select></div>
+      <div class="inline"><input id="fCount" type="number" min="0" step="1" inputmode="numeric" placeholder="0"><span class="unitlbl" id="fUnitL">mantras</span></div>
+      <div class="malas" id="malas"><span class="small" style="margin:0">Add a mala:</span><button type="button" data-mala="108">+ 108</button><button type="button" data-mala="27">+ 27</button><button type="button" data-mala="21">+ 21</button><button type="button" class="quiet" id="malaClear" hidden>Clear</button></div>
       <div class="small" id="countHint"></div></div>
     <div class="f"><span class="lbl" id="moodLbl">State of mind</span>
       <div class="moods" role="group" aria-labelledby="moodLbl" id="moods"></div></div>
@@ -349,20 +393,15 @@ footer svg{width:40px;height:40px}
 
 <section class="band"><div class="wrap">
   <div class="secthead"><h2>Habit</h2><select id="hFilter" aria-label="Show habit for"></select></div>
-  <div class="heat" id="heat" role="img" aria-label="Practice days over recent weeks"></div>
+  <div class="heatwrap" id="heatWrap"><span></span><div class="hweeks" id="hWeeks" aria-hidden="true"></div><div class="hdays" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="heat" id="heat" role="img" aria-label="Practice days over recent weeks"></div></div>
   <div class="legend"><span>Less</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>60 min or more</span></div>
   <div class="stats" id="stats"></div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="secthead"><h2>Practices</h2></div>
+  <details class="psect" id="pSect"><summary><h2>Practices</h2><span class="small" id="pCount"></span></summary>
   <div class="cards" id="cards"></div>
-  <details class="manage" id="manage"><summary>Edit practices, parts and goals</summary><div id="mgr"></div></details>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <div class="secthead"><h2>Journal</h2><select id="jFilter" aria-label="Show journal for"></select></div>
-  <div id="journal"></div>
+  <p class="small" style="margin-top:14px">To edit practices, their parts and accumulation goals, open <a href="#settings">Settings</a>.</p></details>
 </div></section>
 </main>
 
@@ -397,7 +436,8 @@ footer svg{width:40px;height:40px}
 <!-- ============ EVOLUTION ============ -->
 <main id="v-evolution" class="view" hidden>
 <section class="band"><div class="wrap">
-  <div class="secthead"><h2 id="eTitle">Evolution</h2><button type="button" id="xlsxBtn">Download spreadsheet</button></div>
+  <div class="secthead"><h2 id="eTitle">Evolution</h2><div class="more" style="margin:0"><button type="button" id="mailBtn">✉︎ Weekly summary to my partner</button><button type="button" id="xlsxBtn">Download spreadsheet</button></div></div>
+  <div class="flash" id="mailMsg" aria-live="polite" style="margin-top:-8px"></div>
   <div class="controls">
     <div class="seg" role="group" aria-label="Period" id="ePer"><button type="button" data-v="week">Weeks</button><button type="button" data-v="month">Months</button><button type="button" data-v="year">Years</button></div>
     <div class="seg" role="group" aria-label="Measure" id="eMet"><button type="button" data-v="min">Time</button><button type="button" data-v="n">Sessions</button><button type="button" data-v="days">Days</button><button type="button" data-v="acc">Accumulation</button></div>
@@ -409,6 +449,34 @@ footer svg{width:40px;height:40px}
   <div class="xl" id="eX"></div>
   <div class="scroll"><table class="stack" id="eTable"></table></div>
   <p class="small">The spreadsheet has every session plus weekly, monthly and yearly summaries, each with its chart. It opens in Excel, Numbers, Google Sheets or LibreOffice.</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="secthead"><div><h2>Journal</h2><p class="sub">Every session, day by day. Tap <b>Edit</b> to change a session, or <b>Delete</b> to remove it.</p></div><select id="jFilter" aria-label="Show journal for"></select></div>
+  <div id="journal"></div>
+</div></section>
+</main>
+
+<!-- ============ JEWELS ============ -->
+<main id="v-jewels" class="view" hidden>
+<section class="band"><div class="wrap">
+  <div class="secthead"><div><h2>Jewels</h2><p class="sub">The empowerments, teachings, transmissions and drubchös you have received, with their date and teacher.</p></div>
+    <button type="button" class="go" id="jAdd">Add a jewel</button></div>
+  <div class="jsum" id="jSum"></div>
+  <div class="jlist" id="jlist"></div>
+</div></section>
+</main>
+
+<!-- ============ SETTINGS ============ -->
+<main id="v-settings" class="view" hidden>
+<section class="band"><div class="wrap">
+  <div class="secthead"><div><h2>Settings</h2><p class="sub">Your goal, quick buttons, intention and dedication, accountability partner, and your practices.</p></div></div>
+  <div class="setgrid">
+    <div class="panel"><h3 style="margin-bottom:12px">Goal</h3><div id="goalBox"></div></div>
+    <div class="panel"><h3 style="margin-bottom:6px">Quick buttons</h3><p class="small" style="margin:0 0 6px">Three buttons above <b>Record a session</b> that fill in the practice, part and mantra for you.</p><div id="preBox"></div></div>
+    <div class="panel"><h3 style="margin-bottom:6px">Intention and dedication</h3><div id="ritBox"></div></div>
+    <div class="panel"><h3 style="margin-bottom:6px">Accountability partner</h3><div id="accBox"></div></div>
+  </div>
+  <div class="panel" style="margin-top:20px"><h3 style="margin-bottom:12px">Practices, parts and accumulation goals</h3><div id="mgr"></div></div>
 </div></section>
 </main>
 
@@ -430,6 +498,15 @@ footer svg{width:40px;height:40px}
       </div>
       <div class="flash" id="bMsg" aria-live="polite"></div>
     </div>
+    <div class="panel" style="margin-top:16px">
+      <h2>Mantras &amp; images</h2>
+      <p class="sub" style="margin-top:0">Share only your mantra collection and your pictures with another phone, or another person, without the rest of the journal. Importing adds them; nothing is counted twice.</p>
+      <div class="more" style="margin-top:14px">
+        <button type="button" id="libSave">Export mantras &amp; images</button>
+        <label for="libFile" style="margin:0"><span class="fakebtn">Import mantras &amp; images</span></label><input id="libFile" type="file" accept=".json,application/json" hidden>
+      </div>
+      <div class="flash" id="libMsg" aria-live="polite"></div>
+    </div>
     <div class="panel" id="undoBox" style="margin-top:16px" hidden></div>
   </div>
 </div></section>
@@ -437,6 +514,7 @@ footer svg{width:40px;height:40px}
 
 <footer class="band"><svg class="wheelMini" viewBox="-110 -110 220 220" aria-hidden="true"></svg><p>May all beings benefit.</p></footer>
 <div id="fishLayer" aria-hidden="true"></div>
+<div id="ritual" hidden role="dialog" aria-modal="true" aria-labelledby="rKind"><div class="rcard"><svg id="rKnot" viewBox="-12 -12 24 24" aria-hidden="true"></svg><div class="rk" id="rKind"></div><p class="rtext" id="rText"></p><div class="rtimer" id="rTimer"></div><div class="more"><button type="button" class="quiet" id="rNext">Another text</button><button type="button" class="go" id="rClose">Close</button></div></div></div>
 <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image"><button type="button" id="lbClose">Close</button><img id="lbImg" alt=""><p id="lbCap"></p></div>
 
 <!-- jsQR 1.4.0 (Apache-2.0, Cosmo Wolfe) and qrcode-generator 1.4.4 (MIT, Kazuhiko Arase), included for offline QR codes -->
@@ -12898,18 +12976,37 @@ const SEED_PRACTICES=[
  {id:"vy-yoga",name:"Vajrayogini Yoga",updated:0,subs:[]},
  {id:"pwr",name:"PWR Guru Rinpoche Mantra",updated:0,subs:[S("pwr-vgm","Vajra Guru Mantra","mantras")]}
 ];
-const blank=()=>({v:2,settings:{goal:60,updated:0},practices:JSON.parse(JSON.stringify(SEED_PRACTICES)),sessions:[],mantras:[],kit:[],images:[]});
+const INTENTIONS=["May this practice benefit all beings without exception. I practise not for myself alone, but so that every being may be free from suffering and its causes.",
+ "For the sake of all beings, as limitless as space, I will practise with love and compassion, undistracted, joining this session with the wish to awaken.",
+ "Remembering the kindness of my teachers, I offer this session with a clear and open heart, so that wisdom and compassion may grow for the benefit of all."];
+const DEDICATIONS=["By the goodness of this practice, may all beings be happy, may their suffering end, and may they swiftly reach complete awakening.",
+ "Whatever virtue has come from this session, I dedicate to all beings, that they may meet the Dharma and that every cause of suffering may dissolve.",
+ "May the lives of the teachers be long, may the Dharma flourish, and may this small effort join the great ocean of virtue for the benefit of all."];
+const defSettings=()=>({goal:60,updated:0,gPeriod:"day",gType:"min",gMin:60,gSess:["",""],gAccKey:"",gAcc:1000,presets:[{},{},{}],rituals:true,intentions:INTENTIONS.slice(),dedications:DEDICATIONS.slice(),partnerName:"",partnerEmail:""});
+const blank=()=>({v:2,settings:defSettings(),practices:JSON.parse(JSON.stringify(SEED_PRACTICES)),sessions:[],mantras:[],kit:[],images:[],jewels:[]});
+function fixSettings(x){
+  const d=defSettings(),o=Object.assign(d,x&&typeof x==="object"?x:{});
+  o.goal=+o.goal||60;o.updated=+o.updated||0;
+  if(!(x&&x.gMin))o.gMin=o.goal;
+  o.gPeriod=o.gPeriod==="week"?"week":"day";o.gType=["min","sessions","acc"].includes(o.gType)?o.gType:"min";
+  o.gMin=Math.max(1,+o.gMin||60);o.gAcc=Math.max(1,+o.gAcc||1000);
+  o.gSess=(Array.isArray(o.gSess)?o.gSess:[]).slice(0,12).map(v=>String(v||""));if(!o.gSess.length)o.gSess=[""];
+  o.presets=[0,1,2].map(i=>Object.assign({name:"",practice:"",sub:"",mantra:""},(Array.isArray(o.presets)&&o.presets[i])||{}));
+  ["intentions","dedications"].forEach(k=>{o[k]=(Array.isArray(o[k])?o[k]:[]).map(t=>String(t||"").slice(0,2000))});
+  o.rituals=o.rituals!==false;o.partnerName=String(o.partnerName||"").slice(0,80);o.partnerEmail=String(o.partnerEmail||"").slice(0,160);
+  return o;
+}
 function sanitize(d){
   if(!d||typeof d!=="object")return blank();
   if(d.v!==2&&(d.prac||Array.isArray(d.sessions)&&!d.practices))return fromV1(d);
-  const r={v:2,settings:d.settings&&typeof d.settings==="object"?{goal:+d.settings.goal||60,updated:+d.settings.updated||0}:{goal:60,updated:0}};
-  ["practices","sessions","mantras","kit","images"].forEach(k=>r[k]=Array.isArray(d[k])?d[k].filter(x=>x&&typeof x==="object"&&x.id):[]);
+  const r={v:2,settings:fixSettings(d.settings)};
+  ["practices","sessions","mantras","kit","images","jewels"].forEach(k=>r[k]=Array.isArray(d[k])?d[k].filter(x=>x&&typeof x==="object"&&x.id):[]);
   r.practices.forEach(p=>{if(!Array.isArray(p.subs))p.subs=[]});
   if(!r.practices.length)r.practices=blank().practices;
   return r;
 }
 function fromV1(d){
-  return {v:2,settings:{goal:(d.prac&&+d.prac.goal)||60,updated:0},
+  return {v:2,jewels:[],settings:fixSettings({goal:(d.prac&&+d.prac.goal)||60,updated:0}),
     practices:((d.prac&&d.prac.list)||SEED_PRACTICES).map(p=>({id:p.id,name:p.name,updated:0,subs:(p.subs||[]).map(s=>({id:s.id,name:s.name,unit:s.unit||"",target:+s.target||0,updated:0}))})),
     sessions:(d.sessions||[]).filter(s=>s&&s.id).map(s=>({...s,mala:s.malas?108:undefined,updated:+s.at||0})),mantras:[],kit:[],images:[]};
 }
@@ -12958,7 +13055,7 @@ function merge(A,B){
   A=JSON.parse(JSON.stringify(A));B=JSON.parse(JSON.stringify(B));
   return normalize({v:2,settings:(+B.settings.updated||0)>(+A.settings.updated||0)?B.settings:A.settings,
     practices:byId(A.practices,B.practices,(x,y)=>({...((+y.updated||0)>(+x.updated||0)?y:x),subs:byId(x.subs||[],y.subs||[])})),
-    sessions:byId(A.sessions,B.sessions),mantras:byId(A.mantras,B.mantras),kit:byId(A.kit,B.kit),images:byId(A.images||[],B.images||[])});
+    sessions:byId(A.sessions,B.sessions),mantras:byId(A.mantras,B.mantras),kit:byId(A.kit,B.kit),images:byId(A.images||[],B.images||[]),jewels:byId(A.jewels||[],B.jewels||[])});
 }
 function normalize(s){
   const key=t=>String(t||"").trim().toLowerCase(),first=arr=>arr.sort((a,b)=>a.id<b.id?-1:1)[0];
@@ -12997,7 +13094,7 @@ applyTheme();
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme)}catch(e){}
 
 /* ---------- router ---------- */
-const VIEWS=["practice","mantras","kit","images","evolution","sync"];
+const VIEWS=["practice","mantras","kit","images","jewels","evolution","settings","sync"];
 let view="practice";
 function route(){
   const h=(location.hash||"").slice(1);view=VIEWS.includes(h)?h:"practice";
@@ -13012,10 +13109,15 @@ window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
 $("moods").innerHTML=MOODS.map(([k,n])=>`<button type="button" class="mood ${k}" data-mood="${k}" aria-pressed="false">${moodSVG(k)}<span>${n}</span></button>`).join("");
 $("moods").addEventListener("click",e=>{const b=e.target.closest("[data-mood]");if(!b)return;const on=b.getAttribute("aria-pressed")==="true";$("moods").querySelectorAll("[data-mood]").forEach(x=>x.setAttribute("aria-pressed","false"));if(!on)b.setAttribute("aria-pressed","true")});
 const curMood=()=>{const b=$("moods").querySelector('[aria-pressed=true]');return b?b.dataset.mood:""};
+function byUse(){
+  const cut=ymd(new Date(now()-90*864e5)),r={},a={};
+  sessions().forEach(s=>{a[s.practice]=(a[s.practice]||0)+1;if(s.date>=cut)r[s.practice]=(r[s.practice]||0)+1});
+  return practices().map((p,i)=>({p,i})).sort((x,y)=>(r[y.p.id]||0)-(r[x.p.id]||0)||(a[y.p.id]||0)-(a[x.p.id]||0)||x.i-y.i).map(x=>x.p);
+}
 function fillSelects(){
   const ps=practices(),cur=$("fPrac").value;
   const opts=ps.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
-  $("fPrac").innerHTML=opts;if(ps.some(p=>p.id===cur))$("fPrac").value=cur;
+  $("fPrac").innerHTML=byUse().map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");if(ps.some(p=>p.id===cur))$("fPrac").value=cur;
   ["hFilter","jFilter","ePrac"].forEach(id=>{const v=$(id).value||"all";$(id).innerHTML=`<option value="all">All practices</option>`+opts;$(id).value=ps.some(p=>p.id===v)?v:"all"});
   const cm=$("fMantra").value;
   $("fMantra").innerHTML=`<option value="">None</option>`+sortedMantras().map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
@@ -13030,17 +13132,35 @@ function fillSub(){
 }
 function onSub(){
   const v=$("fSub").value;
-  if(v.startsWith("m:")){$("fMantra").value=v.slice(2);if(!MALA[$("fUnit").value])$("fUnit").value="mantras";return hint()}
+  if(v.startsWith("m:")){$("fMantra").value=v.slice(2);return hint()}
   const s=subOf($("fPrac").value,$("fSub").value);if(!s)return hint();
-  if(s.unit&&[...$("fUnit").options].some(o=>o.value===s.unit))$("fUnit").value=s.unit;
   const n=s.name.trim().toLowerCase(),m=mantras().find(m=>{const x=m.name.trim().toLowerCase();return x===n||x.startsWith(n+" (")});
   if(m)$("fMantra").value=m.id;hint();
 }
 const MALA={m108:108,m27:27,m21:21};
-function hint(){const n=+$("fCount").value||0,b=MALA[$("fUnit").value];$("countHint").textContent=b&&n?`= ${fmt(n*b)} mantras`:""}
+// the unit comes from the chosen part (e.g. prostrations for Refuge); otherwise mantras
+function curUnit(){const s=$("fSub").value.startsWith("m:")?null:subOf($("fPrac").value,$("fSub").value);return (s&&s.unit)||"mantras"}
+let malaLog=[];
+function hint(){$("fUnitL").textContent=curUnit();const n=+$("fCount").value||0,c={};malaLog.forEach(b=>c[b]=(c[b]||0)+1);
+  $("countHint").textContent=malaLog.length&&n?Object.entries(c).map(([b,k])=>`${k} mala${k>1?"s":""} of ${b}`).join(" + ")+` = ${fmt(n)}`:"";
+  $("malaClear").hidden=!n}
+$("malas").addEventListener("click",e=>{const b=e.target.closest("[data-mala]");if(!b)return;const add=+b.dataset.mala;$("fCount").value=(+$("fCount").value||0)+add;malaLog.push(add);hint()});
+$("malaClear").addEventListener("click",()=>{$("fCount").value="";malaLog=[];hint()});
 $("fPrac").addEventListener("change",()=>{$("fMantra").value="";fillSub();onSub()});$("fSub").addEventListener("change",onSub);
-$("fMantra").addEventListener("change",()=>{if($("fMantra").value&&!MALA[$("fUnit").value])$("fUnit").value="mantras";hint()});
-$("fUnit").addEventListener("change",hint);$("fCount").addEventListener("input",hint);
+$("fMantra").addEventListener("change",hint);
+$("fCount").addEventListener("input",()=>{malaLog=[];hint()});
+
+/* ---------- quick buttons (presets) ---------- */
+function presetLabel(pr,i){if(!pr||!pr.practice||!state.practices.some(p=>p.id===pr.practice&&!p.deleted))return "";
+  if(pr.name)return pr.name;const sb=pr.sub&&pr.sub.startsWith("m:")?mOf(pr.sub.slice(2)):subOf(pr.practice,pr.sub);return pName(pr.practice)+(sb&&!sb.deleted?" · "+sb.name:"")}
+function renderPresets(){const ps=state.settings.presets||[];
+  $("presets").innerHTML=`<span class="lbl small">Quick:</span>`+[0,1,2].map(i=>{const l=presetLabel(ps[i],i);return l?`<button type="button" data-pre="${i}">${esc(l)}</button>`:`<button type="button" class="unset" data-pre="${i}" title="Set it in Settings">Button ${i+1}: set it</button>`}).join("")}
+$("presets").addEventListener("click",e=>{const b=e.target.closest("[data-pre]");if(!b)return;const pr=(state.settings.presets||[])[+b.dataset.pre];
+  if(!presetLabel(pr)){location.hash="settings";return}
+  fillSelects();$("fPrac").value=pr.practice;fillSub();
+  if(pr.sub&&[...$("fSub").options].some(o=>o.value===pr.sub))$("fSub").value=pr.sub;else $("fSub").value="";
+  $("fMantra").value="";onSub();if(pr.mantra&&mOf(pr.mantra))$("fMantra").value=pr.mantra;hint();
+  $("flash").textContent=`Filled in: ${presetLabel(pr)}`});
 $("fDate").value=ymd(new Date());
 
 /* timer: start, pause, resume, stop; survives closing the app */
@@ -13057,18 +13177,34 @@ function timerUI(){
   $("tState").textContent=running?"Practising…":paused?"Paused":"Timer";
   $("tMain").textContent=running?"Pause":paused?"Resume":"Start";
   $("tUse").hidden=!(running||paused);$("tReset").hidden=!paused;
+  if(!$("ritual").hidden&&RIT.kind==="intention")$("rTimer").textContent=$("tDisp").textContent;
 }
+/* intention and dedication: a gentle card that stays until closed; the texts take turns */
+const RIT={kind:"",i:0};
+function ritual(kind,force){
+  const st=state.settings,list=(kind==="intention"?st.intentions:st.dedications).filter(t=>t.trim());
+  if((!st.rituals&&!force)||!list.length)return;
+  const key="dharma-journal-rit-"+kind,i=(+LS.get(key)||0)%list.length;LS.set(key,String(i+1));
+  RIT.kind=kind;RIT.i=i;$("rKnot").innerHTML=knot();
+  $("rKind").textContent=kind==="intention"?"Set your intention":"Dedication";$("rText").textContent=list[i];
+  $("rTimer").textContent=kind==="intention"&&(T.run||T.acc)?$("tDisp").textContent:"";
+  $("rNext").hidden=list.length<2;$("ritual").hidden=false;$("rClose").focus();
+}
+$("rClose").addEventListener("click",()=>{$("ritual").hidden=true});
+$("rNext").addEventListener("click",()=>{const st=state.settings,list=(RIT.kind==="intention"?st.intentions:st.dedications).filter(t=>t.trim());if(!list.length)return;RIT.i=(RIT.i+1)%list.length;LS.set("dharma-journal-rit-"+RIT.kind,String(RIT.i+1));$("rText").textContent=list[RIT.i]});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ritual").hidden)$("ritual").hidden=true});
 function runTick(){clearInterval(tick);if(T.run)tick=setInterval(timerUI,1000);timerUI()}
-$("tMain").addEventListener("click",()=>{if(T.run){T.acc+=now()-T.run;T.run=null}else T.run=now();tSave();runTick()});
-$("tUse").addEventListener("click",()=>{$("fMin").value=Math.max(1,Math.round(tTotal()/60000));T={acc:0,run:null};tSave();runTick();
+$("tMain").addEventListener("click",()=>{const fresh=!T.run&&!T.acc;if(T.run){T.acc+=now()-T.run;T.run=null}else T.run=now();tSave();runTick();if(fresh)ritual("intention")});
+let wantDedication=false;
+$("tUse").addEventListener("click",()=>{$("fMin").value=Math.max(1,Math.round(tTotal()/60000));T={acc:0,run:null};tSave();runTick();wantDedication=true;
   const f=$("form");if(f.requestSubmit)f.requestSubmit($("fSave"));else f.dispatchEvent(new Event("submit",{cancelable:true}))});
-$("tReset").addEventListener("click",()=>{T={acc:0,run:null};tSave();runTick()});
+$("tReset").addEventListener("click",()=>{T={acc:0,run:null};tSave();runTick();wantDedication=false});
 runTick();
 
 let editId=null;
 function resetForm(){
   editId=null;$("editBar").hidden=true;$("fSave").textContent="Save session";$("formTitle").textContent="Record a session";
-  $("fMin").value="";$("fCount").value="";$("fNote").value="";$("fDate").value=ymd(new Date());$("moods").querySelectorAll("[data-mood]").forEach(x=>x.setAttribute("aria-pressed","false"));hint();
+  $("fMin").value="";$("fCount").value="";malaLog=[];$("fNote").value="";$("fDate").value=ymd(new Date());$("moods").querySelectorAll("[data-mood]").forEach(x=>x.setAttribute("aria-pressed","false"));hint();
 }
 function startEdit(id){
   const s=state.sessions.find(x=>x.id===id&&!x.deleted);if(!s)return;
@@ -13076,7 +13212,7 @@ function startEdit(id){
   if([...$("fPrac").options].some(o=>o.value===s.practice))$("fPrac").value=s.practice;
   fillSub();$("fSub").value=s.practice===MR&&s.mantra?"m:"+s.mantra:(s.sub||"");$("fMantra").value=s.mantra||"";
   $("fDate").value=s.date;$("fMin").value=s.minutes||"";
-  if(s.malas){$("fCount").value=s.malas;$("fUnit").value="m"+(s.mala||108)}else{$("fCount").value=s.count||"";$("fUnit").value=[...$("fUnit").options].some(o=>o.value===s.unit)?s.unit:"mantras"}
+  $("fCount").value=s.count||"";malaLog=[];
   $("moods").querySelectorAll("[data-mood]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.mood===s.mood)));
   $("fNote").value=s.note||"";hint();
   $("formTitle").textContent="Edit a session";$("editTxt").textContent="Editing "+parse(s.date).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+" · "+pName(s.practice);
@@ -13086,21 +13222,37 @@ function startEdit(id){
 $("editCancel").addEventListener("click",()=>{resetForm();render()});
 $("form").addEventListener("submit",e=>{
   e.preventDefault();
-  const min=Math.max(0,+$("fMin").value||0),raw=Math.max(0,+$("fCount").value||0),u=$("fUnit").value,beads=MALA[u];
+  const min=Math.max(0,+$("fMin").value||0),raw=Math.max(0,Math.floor(+$("fCount").value||0)),u=curUnit();
   if(!min&&!raw){$("flash").textContent="Add the time, an accumulation, or both.";return}
-  const today=ymd(new Date()),goal=state.settings.goal||60,before=(byDay("all")[today]||{min:0}).min;
+  const today=ymd(new Date()),before=goalProgress();
   let sub=$("fSub").value,mantra=$("fMantra").value;
   if(sub.startsWith("m:")){mantra=sub.slice(2);sub=""}else if($("fPrac").value===MR)mantra="";
   const f={date:$("fDate").value||today,practice:$("fPrac").value,sub,mantra,minutes:min,
-    count:beads?raw*beads:raw,unit:beads?"mantras":u,malas:beads?raw:0,mala:beads||0,mood:curMood(),note:$("fNote").value.trim().slice(0,4000),updated:now()};
-  if(editId){const old=state.sessions.find(x=>x.id===editId);if(old)Object.assign(old,f);persist();resetForm();$("flash").textContent="Changes saved.";render();return}
+    count:raw,unit:u,mood:curMood(),note:$("fNote").value.trim().slice(0,4000),updated:now()};
+  if(editId){const old=state.sessions.find(x=>x.id===editId);if(old){Object.assign(old,f);delete old.malas;delete old.mala}persist();resetForm();$("flash").textContent="Changes saved.";render();if(wantDedication){wantDedication=false;ritual("dedication")}return}
   const s={id:uid(),...f,at:now()};
   state.sessions.push(s);persist();
   resetForm();
   $("flash").textContent=`Saved: ${pName(s.practice)}${min?", "+hm(min):""}. Rejoice!`;
   render();
-  if(s.date===today&&before<goal&&before+min>=goal)celebrate();
+  const after=goalProgress();
+  if(before.val<before.target&&after.val>=after.target)celebrate();
+  if(wantDedication){wantDedication=false;ritual("dedication")}
 });
+
+/* ---------- goal: each day or each week; minutes, sessions or an accumulation ---------- */
+function rangeOf(per){const t=new Date();if(per==="week"){const m=new Date(t);m.setDate(t.getDate()-((t.getDay()+6)%7));const e=new Date(m);e.setDate(m.getDate()+6);return [ymd(m),ymd(e)]}const k=ymd(t);return [k,k]}
+const accMatch=(s,key)=>key&&((key.startsWith("m:")&&s.mantra===key.slice(2))||(key.startsWith("s:")&&s.sub===key.slice(2)));
+function accName(key){if(!key)return "";if(key.startsWith("m:")){const m=mOf(key.slice(2));return m&&!m.deleted?m.name:""}
+  for(const p of state.practices){const s=(p.subs||[]).find(x=>x.id===key.slice(2));if(s&&!s.deleted)return s.name}return ""}
+function goalProgress(){
+  const g=state.settings,[a,b]=rangeOf(g.gPeriod),ss=sessions().filter(s=>s.date>=a&&s.date<=b);
+  if(g.gType==="sessions"){const slots=g.gSess||[""],used=new Set();let done=0;
+    slots.forEach(pid=>{const s=ss.find(x=>!used.has(x.id)&&(!pid||x.practice===pid));if(s){used.add(s.id);done++}});
+    return {val:done,target:Math.max(1,slots.length),show:String(done),unit:"sessions"}}
+  if(g.gType==="acc"){const v=ss.filter(s=>accMatch(s,g.gAccKey)).reduce((x,s)=>x+(+s.count||0),0);return {val:v,target:Math.max(1,+g.gAcc||1),show:fmt(v),unit:accName(g.gAccKey)||"accumulation"}}
+  const v=ss.reduce((x,s)=>x+(+s.minutes||0),0);return {val:v,target:Math.max(1,+g.gMin||60),show:String(Math.round(v)),unit:"min"};
+}
 
 /* ---------- golden fishes ---------- */
 const FISH=`<g><path d="M-44 -13Q-36 0 -44 13L-27 3Q-24 0 -27 -3Z" fill="url(#fg)" stroke="#8a4b05" stroke-width="1"/>
@@ -13111,7 +13263,7 @@ const FISH=`<g><path d="M-44 -13Q-36 0 -44 13L-27 3Q-24 0 -27 -3Z" fill="url(#fg
  <path d="M24 3q4 6 9 5" fill="none" stroke="#8a4b05" stroke-width=".9"/></g>`;
 let fishing=false;
 function celebrate(){
-  const msg="Daily goal reached. The golden fishes leap!";$("goalMsg").textContent=msg;
+  const msg=(state.settings.gPeriod==="week"?"Weekly":"Daily")+" goal reached. The golden fishes leap!";$("goalMsg").textContent=msg;
   if(fishing||view!=="practice")return;
   const r0=$("wheelBox").getBoundingClientRect();
   if(r0.top<40||r0.bottom>innerHeight){fishing=true;$("wheelBox").scrollIntoView({block:"center",behavior:reduced()?"auto":"smooth"});setTimeout(()=>{fishing=false;celebrate()},reduced()?50:650);return}
@@ -13140,18 +13292,24 @@ $("wheelBox").addEventListener("click",()=>{if($("wheelBox").classList.contains(
 
 /* ---------- render: practice ---------- */
 function renderPractice(){
-  const today=ymd(new Date()),all=byDay("all"),td=all[today]||{min:0,n:0},goal=state.settings.goal||60;
-  $("todayMin").textContent=Math.round(td.min);$("tSess").textContent=td.n;$("tStreak").textContent=streak(all);$("tGoal").textContent=goal;
-  $("wheel").innerHTML=wheelSVG(td.min/goal);
-  const done=td.min>=goal;$("wheelBox").classList.toggle("done",done);
-  $("wheelBox").setAttribute("aria-label",done?"Daily goal reached. Tap to see the golden fishes again":`${Math.round(td.min)} of ${goal} minutes today`);
-  if(!done)$("goalMsg").textContent="";else if(!$("goalMsg").textContent)$("goalMsg").textContent="Daily goal reached. Tap the wheel to see the fishes again.";
+  const today=ymd(new Date()),all=byDay("all"),td=all[today]||{min:0,n:0},g=state.settings,gp=goalProgress(),wk=g.gPeriod==="week";
+  const per=wk?"this week":"today",perG=wk?"weekly goal":"daily goal";
+  $("todayMin").textContent=gp.unit==="sessions"?`${gp.show}/${gp.target}`:gp.show;$("todayL").textContent=gp.unit==="min"?"min "+per:per;
+  $("tSess").textContent=td.n;$("tStreak").textContent=streak(all);
+  $("tGoal").textContent=gp.unit==="min"?gp.target:fmt(gp.target);$("tGoalL").textContent=gp.unit==="min"?"min "+perG:gp.unit==="sessions"?"sessions "+perG:perG;
+  $("wheel").innerHTML=wheelSVG(gp.val/gp.target);
+  const done=gp.val>=gp.target,GL=wk?"Weekly goal":"Daily goal";$("wheelBox").classList.toggle("done",done);
+  $("wheelBox").setAttribute("aria-label",done?GL+" reached. Tap to see the golden fishes again":`${gp.show} of ${fmt(gp.target)} ${gp.unit} ${per}`);
+  if(!done)$("goalMsg").textContent="";else if(!$("goalMsg").textContent)$("goalMsg").textContent=GL+" reached. Tap the wheel to see the fishes again.";
+  renderPresets();
   const tl={};sessions().filter(s=>s.date===today).forEach(s=>{const k=pName(s.practice);tl[k]=(tl[k]||0)+(+s.minutes||0)});
   $("todayList").innerHTML=Object.keys(tl).length?Object.entries(tl).map(([k,v])=>`<div><span>${esc(k)}</span><span>${hm(v)}</span></div>`).join(""):`<p class="empty" style="text-align:center">No sessions yet today.</p>`;
 
   const f=$("hFilter").value,days=byDay(f),hEl=$("heat");
-  const W=hEl.clientWidth||700,weeks=Math.max(12,Math.min(30,Math.floor(W/23))),cs=Math.max(14,Math.min(26,Math.floor((W-6)/weeks)-5));hEl.style.setProperty("--cs",cs+"px");
+  const W=hEl.clientWidth||700,weeks=Math.max(12,Math.min(30,Math.floor(W/23))),cs=Math.max(14,Math.min(26,Math.floor((W-6)/weeks)-5));$("heatWrap").style.setProperty("--cs",cs+"px");
   const end=new Date(),start=new Date();start.setDate(end.getDate()-((end.getDay()+6)%7)-7*(weeks-1));
+  const isoWeek=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),w=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-w);return Math.ceil(((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5+1)/7)};
+  $("hWeeks").innerHTML=[...Array(weeks)].map((_,w)=>{const d=new Date(start);d.setDate(start.getDate()+7*w);const n=isoWeek(d);return `<span title="Week ${n}">${cs>=17||w%2===(weeks-1)%2?n:""}</span>`}).join("");
   let cells="";for(let i=0;i<weeks*7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=ymd(d),v=days[k];
     if(d>end){cells+=`<i class="x"></i>`;continue}
     const m=v?v.min:0,l=!v?"":m>=60?"l4":m>=30?"l3":m>=15?"l2":"l1";
@@ -13161,6 +13319,7 @@ function renderPractice(){
   $("stats").innerHTML=[[streak(days),"day streak now"],[longest(days),"longest streak"],[Object.keys(days).filter(k=>k.startsWith(mo)).length,"days this month"],[hm(vals.reduce((a,v)=>a+v.min,0)),"total practice"],[fmt(vals.reduce((a,v)=>a+v.n,0)),"sessions in all"]]
     .map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
 
+  $("pCount").textContent=practices().length+" practices";
   $("cards").innerHTML=practices().map(p=>{
     const ss=sessions().filter(s=>s.practice===p.id),dd=byDay(p.id),mins=ss.reduce((a,s)=>a+(+s.minutes||0),0),tdm=(dd[today]||{}).min||0;
     const subs=subsOf(p).map(sb=>{const mine=sb.mantra?ss.filter(s=>s.mantra===sb.mantra):ss.filter(s=>s.sub===sb.id),n=sb.mantra?mTotal(sb.mantra):mine.reduce((a,s)=>a+(+s.count||0),0),sm=mine.reduce((a,s)=>a+(+s.minutes||0),0);
@@ -13169,8 +13328,10 @@ function renderPractice(){
       return `<div class="acc"><div class="top"><span>${esc(sb.name)}</span><span>${n?fmt(n):(sm?hm(sm):"0")}${sb.target?" / "+fmt(sb.target):""} ${n||sb.target?esc(sb.unit||""):""}</span></div>${sb.target?`<div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div>`:""}</div>`}).join("");
     const loose=p.id===MR?0:ss.filter(s=>!s.sub).reduce((a,s)=>a+(+s.count||0),0),mix=mindMix(moodCounts(ss));
     const mrNote=p.id===MR&&!subsOf(p).length?`<p class="small">Add mantras in the Mantras section and each one appears here with its total.</p>`:"";
-    return `<div class="card"><h3>${esc(p.name)}</h3>${thumbs(imgsFor("p:"+p.id))}${mrNote}<div class="meta"><span><b>${hm(tdm)}</b> today</span><span><b>${streak(dd)}</b> day streak</span><span><b>${ss.length}</b> sessions</span><span><b>${hm(mins)}</b> total</span></div>${subs}${loose?`<div class="acc"><div class="top"><span>Accumulated</span><span>${fmt(loose)}</span></div></div>`:""}${mix?`<div class="mindmix">Mind ${mix}</div>`:""}</div>`}).join("");
+    return `<details class="card pcard" data-pid="${esc(p.id)}"${pOpen.has(p.id)?" open":""}><summary><h3>${esc(p.name)}</h3><span class="small">${hm(mins)} · ${ss.length} session${ss.length===1?"":"s"}</span></summary>${thumbs(imgsFor("p:"+p.id))}${mrNote}<div class="meta"><span><b>${hm(tdm)}</b> today</span><span><b>${streak(dd)}</b> day streak</span><span><b>${ss.length}</b> sessions</span><span><b>${hm(mins)}</b> total</span></div>${subs}${loose?`<div class="acc"><div class="top"><span>Accumulated</span><span>${fmt(loose)}</span></div></div>`:""}${mix?`<div class="mindmix">Mind ${mix}</div>`:""}</details>`}).join("");
 
+}
+function renderJournal(){
   const jf=$("jFilter").value,js=sessions().filter(s=>jf==="all"||s.practice===jf).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at),g={};
   js.forEach(s=>(g[s.date]||(g[s.date]=[])).push(s));
   const keys=Object.keys(g).slice(0,60);
@@ -13179,18 +13340,20 @@ function renderPractice(){
       const acc=s.count?fmt(s.count)+" "+esc(s.unit)+(s.malas?` (${s.malas} mala${s.malas>1?"s":""} of ${s.mala||108})`:""):"";
       return `<div class="sess${s.id===editId?" editing":""}"><span class="what">${s.mood?`<span title="${moodName(s.mood)}">${moodSVG(s.mood)}</span>`:""}${esc(pName(s.practice))}${sb?" · "+esc(sb.name):""}${mt&&!mt.deleted?" · "+esc(mt.name):""}</span><span class="nums">${[s.minutes?hm(s.minutes):"",acc].filter(Boolean).join(" · ")}</span>${s.note?`<span class="note">${esc(s.note)}</span>`:""}<span class="acts"><button class="del" data-edit="${esc(s.id)}">Edit</button><button class="del" data-del="${esc(s.id)}">Delete</button></span></div>`}).join("")}</div>`}).join("")
     :`<p class="empty">Your journal is empty. Record your first session above and it will appear here.</p>`;
-  if(!$("manage").open)drawMgr();
 }
+
 function armed(b,label){if(b.dataset.armed)return true;b.dataset.armed=1;const o=b.textContent;b.textContent=label||"Tap again to confirm";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=o}},4000);return false}
-$("journal").addEventListener("click",e=>{const ed=e.target.closest("[data-edit]");if(ed)return startEdit(ed.dataset.edit);
+const pOpen=new Set();
+$("cards").addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.pcard")){if(d.open)pOpen.add(d.dataset.pid);else pOpen.delete(d.dataset.pid)}},true);
+$("journal").addEventListener("click",e=>{const ed=e.target.closest("[data-edit]");if(ed){const id=ed.dataset.edit;if(view!=="practice"){location.hash="practice";setTimeout(()=>startEdit(id),80)}else startEdit(id);return}
   const b=e.target.closest("[data-del]");if(!b||!armed(b,"Tap again to delete"))return;
-  const s=state.sessions.find(x=>x.id===b.dataset.del);if(s){if(editId===s.id)resetForm();Object.keys(s).forEach(k=>{if(!["id","date"].includes(k))delete s[k]});s.deleted=true;s.updated=now();persist();render()}});
-["hFilter","jFilter"].forEach(i=>$(i).addEventListener("change",render));
+  const s=state.sessions.find(x=>x.id===b.dataset.del);if(s){if(editId===s.id)resetForm();Object.keys(s).forEach(k=>{if(!["id","date"].includes(k))delete s[k]});s.deleted=true;s.updated=now();persist();render();if(view==="evolution")renderJournal()}});
+$("hFilter").addEventListener("change",render);$("jFilter").addEventListener("change",renderJournal);
 let rz;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view==="practice")renderPractice()},200)}).observe($("heat").parentElement);
 
 /* practices editor */
 function drawMgr(){
-  $("mgr").innerHTML=`<div class="f" style="max-width:240px"><label for="mGoal">Daily goal (minutes)</label><input id="mGoal" type="number" min="1" value="${esc(state.settings.goal)}"></div>`+
+  $("mgr").innerHTML=
   practices().map(p=>`<div class="prac" data-p="${esc(p.id)}">
     <div class="inline"><input aria-label="Practice name" data-f="name" value="${esc(p.name)}"><button type="button" data-a="delp">Remove</button></div>
     ${p.id===MR?`<p class="small">Its parts are the mantras in your Mantras section, with the same totals and goals.</p>`:`${subsOf(p).length?`<div class="prow h"><span>Part</span><span>Unit</span><span>Goal</span><span></span></div>`:""}
@@ -13199,10 +13362,9 @@ function drawMgr(){
   `<div class="more" style="margin-top:16px"><button type="button" data-a="addp">Add a main practice</button></div>`;
 }
 let saveT;const later=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{persist();fillSelects()},500)};
-$("manage").addEventListener("toggle",()=>{if($("manage").open)drawMgr();else render()});
 const findP=id=>state.practices.find(p=>p.id===id);
 $("mgr").addEventListener("input",e=>{
-  const el=e.target;if(el.id==="mGoal"){state.settings={goal:Math.max(1,+el.value||60),updated:now()};return later()}
+  const el=e.target;
   const p=findP(el.closest("[data-p]")?.dataset.p),sid=el.closest("[data-s]")?.dataset.s,fld=el.dataset.f;if(!p||!fld)return;
   const t=sid?p.subs.find(s=>s.id===sid):p;if(!t)return;
   t[fld]=fld==="target"?Math.max(0,+el.value||0):el.value.slice(0,80);t.updated=now();later();
@@ -13256,7 +13418,7 @@ $("mlist").addEventListener("click",e=>{
   if(a==="medit"){mEdit=b.dataset.id;renderMantras()}
   else if(a==="cancel"){const m=mOf(mEdit);if(m&&m.draft)state.mantras=state.mantras.filter(x=>x!==m);mEdit=null;renderMantras()}
   else if(a==="mdel"){if(!armed(b,"Tap again to delete"))return;const m=mOf(mEdit);if(m.draft)state.mantras=state.mantras.filter(x=>x!==m);else{m.deleted=true;m.updated=now()}mEdit=null;persist();render()}
-  else if(a==="mprac"){location.hash="practice";setTimeout(()=>{fillSelects();if(practices().some(p=>p.id===MR)){$("fPrac").value=MR;fillSub();$("fSub").value="m:"+b.dataset.id;onSub()}else{$("fMantra").value=b.dataset.id;if(!MALA[$("fUnit").value])$("fUnit").value="mantras";hint()}$("form").scrollIntoView({behavior:reduced()?"auto":"smooth"});$("fCount").focus({preventScroll:true})},120)}
+  else if(a==="mprac"){location.hash="practice";setTimeout(()=>{fillSelects();if(practices().some(p=>p.id===MR)){$("fPrac").value=MR;fillSub();$("fSub").value="m:"+b.dataset.id;onSub()}else{$("fMantra").value=b.dataset.id;hint()}$("form").scrollIntoView({behavior:reduced()?"auto":"smooth"});$("fCount").focus({preventScroll:true})},120)}
 });
 $("mlist").addEventListener("submit",e=>{
   e.preventDefault();const m=mOf(mEdit);if(!m)return;
@@ -13412,6 +13574,7 @@ function renderEvolution(){
   $("eChart").innerHTML=rows.map((r,i)=>{const v=val(r),isCur=i===n-1;return `<div class="col${isCur?" cur":""}${v?"":" zero"}" title="${esc(r.long)}: ${esc(full(v))}">${v&&(!narrow||isCur||v===mx)?`<em>${show(v)}</em>`:""}<i style="height:${(v/mx*100).toFixed(1)}%"></i></div>`}).join("");
   $("eX").innerHTML=rows.map((r,i)=>`<span>${narrow&&i%2!==(n-1)%2?"":esc(r.label)}</span>`).join("");
   const accName=E.met==="acc"||rows.some(r=>r.acc)?(ao.find(o=>o[0]===$("eAcc").value)||[])[1]:"";
+  renderJournal();
   $("eTable").innerHTML=`<thead><tr><th>${unit[0].toUpperCase()+unit.slice(1)}</th><th>Days</th><th>Sessions</th><th>Time</th><th>Per session</th>${accName?`<th>${esc(accName)}</th>`:""}<th>Mind</th></tr></thead><tbody>`+
     rows.slice().reverse().map((r,i)=>`<tr class="${i?"":"cur"}"><td data-l="${unit}">${esc(r.long)}</td><td data-l="Days">${r.days}</td><td data-l="Sessions">${r.n}</td><td data-l="Time">${hm(r.min)}</td><td data-l="Per session">${r.n?hm(r.min/r.n):"—"}</td>${accName?`<td data-l="${esc(accName)}">${fmt(r.acc)}</td>`:""}<td data-l="Mind"><span class="mm">${mindMix(r.mood)||"—"}</span></td></tr>`).join("")+"</tbody>";
 }
@@ -13634,6 +13797,135 @@ async function handle(m,c){
   }
 }
 
+/* ---------- settings ---------- */
+function allAccOptions(){const o=[];sortedMantras().forEach(m=>o.push([`m:${m.id}`,m.name+(m.deity?" · "+m.deity:"")]));
+  practices().filter(p=>p.id!==MR).forEach(p=>live(p.subs||[]).forEach(s=>o.push([`s:${s.id}`,`${p.name} · ${s.name}`])));return o}
+const pracOpts=(sel,anyLabel)=>(anyLabel!=null?`<option value="">${esc(anyLabel)}</option>`:"")+practices().map(p=>`<option value="${esc(p.id)}"${p.id===sel?" selected":""}>${esc(p.name)}</option>`).join("");
+function setChanged(){state.settings.updated=now();state.settings.goal=state.settings.gMin;persist()}
+function renderSettings(){
+  const g=state.settings,seg=(id,val,items)=>`<div class="seg" role="group" id="${id}">${items.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===val}">${l}</button>`).join("")}</div>`;
+  let f="";
+  if(g.gType==="min")f=`<div class="f" style="max-width:220px"><label for="gMin">Minutes ${g.gPeriod==="week"?"each week":"each day"}</label><input id="gMin" type="number" min="1" value="${esc(g.gMin)}"></div>`;
+  else if(g.gType==="sessions")f=`<div class="f"><label for="gN">Number of sessions ${g.gPeriod==="week"?"each week":"each day"}</label><input id="gN" type="number" min="1" max="12" value="${g.gSess.length}" style="max-width:120px"></div>
+    <div class="f">${g.gSess.map((v,i)=>`<div class="slot"><span>Session ${i+1}</span><select data-slot="${i}">${pracOpts(v,"Any practice")}</select></div>`).join("")}</div>`;
+  else{const ao=allAccOptions();f=`<div class="f"><label for="gAccKey">Accumulation of</label><select id="gAccKey">${ao.length?ao.map(([v,l])=>`<option value="${esc(v)}"${v===g.gAccKey?" selected":""}>${esc(l)}</option>`).join(""):`<option value="">Add mantras or practice parts first</option>`}</select></div>
+    <div class="f" style="max-width:220px"><label for="gAcc">How many ${g.gPeriod==="week"?"each week":"each day"}</label><input id="gAcc" type="number" min="1" value="${esc(g.gAcc)}"></div>`;
+    if(ao.length&&!ao.some(o=>o[0]===g.gAccKey)){g.gAccKey=ao[0][0]}}
+  $("goalBox").innerHTML=`<div class="f"><span class="lbl">Goal for</span>${seg("gPer",g.gPeriod,[["day","Each day"],["week","Each week"]])}</div>
+    <div class="f"><span class="lbl">Measured in</span>${seg("gTyp",g.gType,[["min","Minutes"],["sessions","Sessions"],["acc","Accumulation"]])}</div>${f}
+    <p class="small">The wheel on the Practice page fills up as you go, and the golden fishes leap when the goal is reached.</p>`;
+  // quick buttons
+  const mopts=sel=>`<option value="">No mantra</option>`+sortedMantras().map(m=>`<option value="${esc(m.id)}"${m.id===sel?" selected":""}>${esc(m.name)}</option>`).join("");
+  $("preBox").innerHTML=g.presets.map((pr,i)=>{const pp=state.practices.find(x=>x.id===pr.practice);
+    return `<div class="prerow" data-pre="${i}"><div class="grid2 keep"><div class="f"><label>Button ${i+1}: name (optional)</label><input data-pf="name" value="${esc(pr.name)}" placeholder="e.g. Morning Ngöndro"></div>
+      <div class="f"><label>Practice</label><select data-pf="practice">${pracOpts(pr.practice,"— not set —")}</select></div></div>
+      <div class="grid2 keep"><div class="f"><label>Part</label><select data-pf="sub"${pp?"":" disabled"}><option value="">Whole practice</option>${pp?subsOf(pp).map(sb=>`<option value="${esc(sb.id)}"${sb.id===pr.sub?" selected":""}>${esc(sb.name)}</option>`).join(""):""}</select></div>
+      <div class="f"><label>Mantra or dharani</label><select data-pf="mantra"${pp&&pp.id!==MR?"":" disabled"}>${mopts(pr.mantra)}</select></div></div></div>`}).join("");
+  // intention & dedication
+  const lst=(k,title)=>`<div class="f ritlist" data-rl="${k}"><span class="lbl">${title}</span>${g[k].map((t,i)=>`<div class="rrow"><textarea data-ri="${i}" aria-label="${title} ${i+1}">${esc(t)}</textarea><button type="button" class="quiet" data-rdel="${i}" aria-label="Remove">×</button></div>`).join("")}<div class="more" style="margin-top:6px"><button type="button" data-radd="${k}">Add a text</button><button type="button" class="quiet" data-rshow="${k}">Show it now</button></div></div>`;
+  $("ritBox").innerHTML=`<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="ritOn" style="width:auto"${g.rituals?" checked":""}> When I start the timer, show an intention; when I stop and save, show a dedication. The card stays open until I close it, while the timer keeps running.</label>
+    <p class="small">Each time, the next text is shown, so they take turns.</p>${lst("intentions","Intentions")}${lst("dedications","Dedications")}`;
+  // accountability partner
+  $("accBox").innerHTML=`<p class="small" style="margin:0 0 8px">Once a week, send your practice summary to a Dharma friend who helps you keep going. The app prepares the email; you just press Send.</p>
+    <div class="grid2 keep"><div class="f"><label for="aName">Their name</label><input id="aName" value="${esc(g.partnerName)}" placeholder="e.g. Will"></div><div class="f"><label for="aMail">Their email</label><input id="aMail" type="email" value="${esc(g.partnerEmail)}" placeholder="name@example.com"></div></div>
+    <div class="more"><button type="button" class="go" data-mail="this">Send this week's summary</button><button type="button" data-mail="last">Send last week's</button></div><div class="flash" id="aMsg"></div>`;
+  drawMgr();
+}
+$("goalBox").addEventListener("click",e=>{const b=e.target.closest(".seg button");if(!b)return;const g=state.settings;if(b.parentElement.id==="gPer")g.gPeriod=b.dataset.v;else g.gType=b.dataset.v;setChanged();renderSettings()});
+$("goalBox").addEventListener("input",e=>{const g=state.settings,el=e.target;
+  if(el.id==="gMin")g.gMin=Math.max(1,+el.value||1);else if(el.id==="gAcc")g.gAcc=Math.max(1,+el.value||1);else return;state.settings.updated=now();state.settings.goal=g.gMin;later()});
+$("goalBox").addEventListener("change",e=>{const g=state.settings,el=e.target;
+  if(el.id==="gN"){const n=Math.max(1,Math.min(12,+el.value||1));g.gSess=[...Array(n)].map((_,i)=>g.gSess[i]||"");setChanged();renderSettings()}
+  else if(el.dataset.slot){g.gSess[+el.dataset.slot]=el.value;setChanged()}else if(el.id==="gAccKey"){g.gAccKey=el.value;setChanged()}});
+$("preBox").addEventListener("input",e=>{const el=e.target,row=el.closest("[data-pre]");if(!row||el.dataset.pf!=="name")return;state.settings.presets[+row.dataset.pre].name=el.value.slice(0,40);state.settings.updated=now();later()});
+$("preBox").addEventListener("change",e=>{const el=e.target,row=el.closest("[data-pre]");if(!row||!el.dataset.pf||el.dataset.pf==="name")return;const pr=state.settings.presets[+row.dataset.pre];
+  pr[el.dataset.pf]=el.value;if(el.dataset.pf==="practice"){pr.sub="";pr.mantra=""}setChanged();renderSettings()});
+$("ritBox").addEventListener("input",e=>{const el=e.target,box=el.closest("[data-rl]");if(!box||el.dataset.ri==null)return;state.settings[box.dataset.rl][+el.dataset.ri]=el.value.slice(0,2000);state.settings.updated=now();later()});
+$("ritBox").addEventListener("change",e=>{if(e.target.id==="ritOn"){state.settings.rituals=e.target.checked;setChanged()}});
+$("ritBox").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const g=state.settings;
+  if(b.dataset.radd){g[b.dataset.radd].push("");setChanged();renderSettings();const box=$("ritBox").querySelector(`[data-rl="${b.dataset.radd}"]`),ta=box.querySelectorAll("textarea");ta[ta.length-1].focus()}
+  else if(b.dataset.rdel!=null){const k=b.closest("[data-rl]").dataset.rl;g[k].splice(+b.dataset.rdel,1);setChanged();renderSettings()}
+  else if(b.dataset.rshow){persist();ritual(b.dataset.rshow==="intentions"?"intention":"dedication",true)}});
+$("accBox").addEventListener("input",e=>{const g=state.settings;if(e.target.id==="aName")g.partnerName=e.target.value.slice(0,80);else if(e.target.id==="aMail")g.partnerEmail=e.target.value.trim().slice(0,160);else return;g.updated=now();later()});
+$("accBox").addEventListener("click",e=>{const b=e.target.closest("[data-mail]");if(b)sendSummary(b.dataset.mail==="last",$("aMsg"))});
+
+/* ---------- accountability: the week's summary, ready to send ---------- */
+function weekSummary(last){
+  const t=new Date(),m=new Date(t);m.setDate(t.getDate()-((t.getDay()+6)%7)-(last?7:0));const e=new Date(m);e.setDate(m.getDate()+6);
+  const a=ymd(m),b=ymd(e),ss=sessions().filter(s=>s.date>=a&&s.date<=b),mins=ss.reduce((x,s)=>x+(+s.minutes||0),0),days=new Set(ss.map(s=>s.date)).size;
+  const iso=(d=>{const u=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),w=u.getUTCDay()||7;u.setUTCDate(u.getUTCDate()+4-w);return Math.ceil(((u-Date.UTC(u.getUTCFullYear(),0,1))/864e5+1)/7)})(m);
+  const range=m.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" – "+e.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  const byP={};ss.forEach(s=>{const k=pName(s.practice);byP[k]=(byP[k]||0)+(+s.minutes||0)});
+  const acc={};ss.forEach(s=>{if(!s.count)return;const mt=mOf(s.mantra),sb=subOf(s.practice,s.sub),k=mt&&!mt.deleted?mt.name:sb?sb.name:pName(s.practice);acc[k]=acc[k]||{n:0,u:s.unit||"mantras"};acc[k].n+=+s.count||0});
+  const g=state.settings;let goalLine="";
+  if(g.gPeriod==="day"){let met=0;for(let i=0;i<7;i++){const d=new Date(m);d.setDate(m.getDate()+i);const k=ymd(d),ds=ss.filter(s=>s.date===k);
+      let ok=false;if(g.gType==="min")ok=ds.reduce((x,s)=>x+(+s.minutes||0),0)>=g.gMin;else if(g.gType==="acc")ok=ds.filter(s=>accMatch(s,g.gAccKey)).reduce((x,s)=>x+(+s.count||0),0)>=g.gAcc;
+      else{const used=new Set();ok=g.gSess.every(pid=>{const x=ds.find(s=>!used.has(s.id)&&(!pid||s.practice===pid));if(x)used.add(x.id);return !!x})}if(ok)met++}
+    goalLine=`Daily goal (${g.gType==="min"?g.gMin+" min":g.gType==="acc"?fmt(g.gAcc)+" "+(accName(g.gAccKey)||""):g.gSess.length+" sessions"}): reached on ${met} of 7 days`}
+  else{const v=g.gType==="min"?mins:g.gType==="acc"?ss.filter(s=>accMatch(s,g.gAccKey)).reduce((x,s)=>x+(+s.count||0),0):(()=>{const used=new Set();return g.gSess.filter(pid=>{const x=ss.find(s=>!used.has(s.id)&&(!pid||s.practice===pid));if(x)used.add(x.id);return !!x}).length})();
+    const tgt=g.gType==="min"?g.gMin:g.gType==="acc"?g.gAcc:g.gSess.length;goalLine=`Weekly goal: ${g.gType==="min"?hm(v)+" of "+hm(tgt):fmt(v)+" of "+fmt(tgt)+(g.gType==="acc"?" "+(accName(g.gAccKey)||""):" sessions")}${v>=tgt?" — reached!":""}`}
+  const lines=[`Dharma practice — week ${iso} (${range})`,"",`Practice time: ${hm(mins)} in ${ss.length} session${ss.length===1?"":"s"}, on ${days} of 7 days`,goalLine,(n=>`Current streak: ${n} day${n===1?"":"s"}`)(streak(byDay("all")))];
+  if(Object.keys(byP).length)lines.push("","By practice:",...Object.entries(byP).sort((x,y)=>y[1]-x[1]).map(([k,v])=>`  • ${k}: ${hm(v)}`));
+  if(Object.keys(acc).length)lines.push("","Accumulations:",...Object.entries(acc).map(([k,v])=>`  • ${k}: ${fmt(v.n)} ${v.u}`));
+  lines.push("","May all beings benefit.");
+  return {subject:`My Dharma practice — week ${iso}`,body:lines.join("\n")};
+}
+function sendSummary(last,msgEl){
+  const g=state.settings;if(!g.partnerEmail||!/.+@.+\..+/.test(g.partnerEmail)){msgEl.textContent="Add your partner's email in Settings › Accountability partner first.";if(view!=="settings")setTimeout(()=>location.hash="settings",1200);return}
+  const w=weekSummary(last),a=document.createElement("a");
+  a.href=`mailto:${encodeURIComponent(g.partnerEmail)}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent((g.partnerName?"Dear "+g.partnerName+",\n\n":"")+w.body)}`;
+  document.body.appendChild(a);a.click();a.remove();
+  msgEl.textContent=`Your email app should open with the summary for ${g.partnerName||g.partnerEmail}. Just press Send.`;
+}
+$("mailBtn").addEventListener("click",()=>sendSummary(false,$("mailMsg")));
+
+/* ---------- jewels: empowerments, teachings, transmissions, drubchös ---------- */
+const JTYPES=["Empowerment","Teaching","Oral transmission","Drubchö","Retreat","Other"];
+let jEdit=null,jFilt="all";
+function renderJewels(){
+  const all=live(state.jewels||[]).filter(j=>!j.draft||j.id===jEdit),cnt={};all.filter(j=>!j.draft).forEach(j=>cnt[j.type]=(cnt[j.type]||0)+1);
+  $("jSum").innerHTML=`<button type="button" data-jf="all" aria-pressed="${jFilt==="all"}">All ${all.filter(j=>!j.draft).length}</button>`+JTYPES.filter(t=>cnt[t]).map(t=>`<button type="button" data-jf="${esc(t)}" aria-pressed="${jFilt===t}">${esc(t)} ${cnt[t]}</button>`).join("");
+  const list=all.filter(j=>j.id===jEdit||jFilt==="all"||j.type===jFilt).sort((a,b)=>(b.draft?1:0)-(a.draft?1:0)||String(b.date).localeCompare(String(a.date)));
+  const teachers=[...new Set(live(state.jewels||[]).map(j=>(j.teacher||"").trim()).filter(Boolean))].sort();
+  const card=j=>{
+    if(jEdit===j.id)return `<form class="jcard" data-j="${esc(j.id)}">
+      <div class="grid2 keep"><div class="f"><label for="je-d">Date</label><input id="je-d" type="date" data-f="date" value="${esc(j.date)}"></div>
+      <div class="f"><label for="je-y">Kind</label><select id="je-y" data-f="type">${JTYPES.map(t=>`<option${j.type===t?" selected":""}>${t}</option>`).join("")}</select></div></div>
+      <div class="f"><label for="je-n">Name</label><input id="je-n" data-f="name" value="${esc(j.name)}" placeholder="e.g. Vajrakilaya empowerment" required></div>
+      <div class="f"><label for="je-t">Teacher</label><input id="je-t" data-f="teacher" list="jTeach" value="${esc(j.teacher)}" placeholder="e.g. Tulku Pema Wangyal Rinpoche"><datalist id="jTeach">${teachers.map(t=>`<option value="${esc(t)}">`).join("")}</datalist></div>
+      <div class="f"><label for="je-p">Place (optional)</label><input id="je-p" data-f="place" value="${esc(j.place)}"></div>
+      <div class="f"><label for="je-o">Notes (optional)</label><textarea id="je-o" data-f="note">${esc(j.note)}</textarea></div>
+      <div class="more"><button class="go" type="submit">Save</button><button type="button" data-a="jcancel">Cancel</button><button type="button" class="quiet warn" data-a="jdel">Delete</button></div></form>`;
+    return `<article class="jcard${j.type==="Empowerment"?" t-emp":""}"><div class="jd">${j.date?esc(parse(j.date).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})):"No date"} <span class="tag">${esc(j.type||"Other")}</span></div>
+      <h3>${esc(j.name)}</h3>${j.teacher?`<div class="jt">${esc(j.teacher)}</div>`:""}${j.place?`<div class="small" style="margin:0">${esc(j.place)}</div>`:""}${j.note?`<div class="jn">${esc(j.note)}</div>`:""}
+      <div><button type="button" class="quiet" data-a="jedit" data-id="${esc(j.id)}">Edit</button></div></article>`};
+  let html="",yr=null;list.forEach(j=>{const y=j.draft?"":String(j.date||"").slice(0,4)||"Undated";if(!j.draft&&y!==yr){html+=`<h3 class="ghead" style="grid-column:1/-1">${esc(y)}</h3>`;yr=y}html+=card(j)});
+  $("jlist").innerHTML=list.length?html:`<div class="blank" style="grid-column:1/-1"><svg viewBox="-12 -12 24 24">${knot()}</svg>No jewels yet. Tap <b>Add a jewel</b> to record an empowerment, a teaching, a transmission or a drubchö.</div>`;
+  const f=$("jlist").querySelector("form [data-f=name]");if(f&&!f.value)f.focus();
+}
+$("jAdd").addEventListener("click",()=>{state.jewels=state.jewels||[];const j={id:uid(),date:ymd(new Date()),name:"",teacher:"",type:"Empowerment",place:"",note:"",updated:now(),draft:true};state.jewels.unshift(j);jEdit=j.id;jFilt="all";renderJewels()});
+$("jSum").addEventListener("click",e=>{const b=e.target.closest("[data-jf]");if(b){jFilt=b.dataset.jf;renderJewels()}});
+$("jlist").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,j=(state.jewels||[]).find(x=>x.id===(b.dataset.id||jEdit));if(!j)return;
+  if(a==="jedit"){jEdit=j.id;renderJewels()}
+  else if(a==="jcancel"){if(j.draft)state.jewels=state.jewels.filter(x=>x!==j);jEdit=null;renderJewels()}
+  else if(a==="jdel"){if(!armed(b,"Tap again to delete"))return;if(j.draft)state.jewels=state.jewels.filter(x=>x!==j);else{Object.keys(j).forEach(k=>{if(k!=="id")delete j[k]});j.deleted=true;j.updated=now()}jEdit=null;persist();renderJewels()}});
+$("jlist").addEventListener("submit",e=>{e.preventDefault();const j=(state.jewels||[]).find(x=>x.id===jEdit);if(!j)return;
+  e.target.querySelectorAll("[data-f]").forEach(el=>{j[el.dataset.f]=el.value.trim().slice(0,el.dataset.f==="note"?4000:160)});
+  if(!j.name)j.name="Untitled";if(!JTYPES.includes(j.type))j.type="Other";delete j.draft;j.updated=now();jEdit=null;persist();renderJewels()});
+
+/* ---------- mantras and images only: to share with another phone or person ---------- */
+$("libSave").addEventListener("click",()=>{const ims=live(state.images||[]),imageData={};ims.forEach(im=>{if(IMG[im.id])imageData[im.id]=IMG[im.id]});
+  const ms=mantras();dl(`mantras-and-images-${ymd(new Date())}.json`,new Blob([JSON.stringify({app:"dharma-journal-library",saved:new Date().toISOString(),mantras:ms,images:ims.map(im=>({...im,links:(im.links||[]).filter(l=>l.startsWith("m:"))})),imageData})],{type:"application/json"}));
+  $("libMsg").textContent=`Exported ${ms.length} mantra${ms.length===1?"":"s"} and ${Object.keys(imageData).length} picture${Object.keys(imageData).length===1?"":"s"}. Send the file to the other phone and import it there.`});
+$("libFile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{const d=JSON.parse(await f.text());if(d.app!=="dharma-journal-library"&&d.app!=="dharma-journal")throw 0;
+    const ms=(Array.isArray(d.mantras)?d.mantras:[]).filter(m=>m&&m.id&&!m.deleted&&!m.draft),ims=(Array.isArray(d.images)?d.images:[]).filter(im=>im&&im.id&&!im.deleted);
+    const m0=mantras().length,i0=liveImgs().length;keepUndo("importing mantras and images");
+    for(const [id,v] of Object.entries(d.imageData||{})){if(safeImg(v)&&!IMG[id]){try{await IDB.put(id,v);IMG[id]=v}catch(err){}}}
+    state.mantras=byId(state.mantras,ms);state.images=byId(state.images||[],ims);state=normalize(state);persist();render();
+    $("libMsg").textContent=`Imported: ${mantras().length-m0} new mantra${mantras().length-m0===1?"":"s"} and ${liveImgs().length-i0} new picture${liveImgs().length-i0===1?"":"s"}.`;
+  }catch(err){$("libMsg").textContent="That file isn’t a mantras & images export (or a journal backup)."}});
+
 /* ---------- render ---------- */
 function render(){
   fillSelects();
@@ -13641,7 +13933,9 @@ function render(){
   else if(view==="mantras")renderMantras();
   else if(view==="kit")renderKit();
   else if(view==="images")renderImages();
+  else if(view==="jewels")renderJewels();
   else if(view==="evolution")renderEvolution();
+  else if(view==="settings")renderSettings();
   else if(view==="sync")renderSync();
 }
 window.addEventListener("storage",e=>{if(e.key===KEY&&e.newValue){try{state=sanitize(JSON.parse(e.newValue));render()}catch(err){}}});
